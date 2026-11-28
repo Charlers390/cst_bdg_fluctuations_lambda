@@ -39,7 +39,8 @@ CN_RE = re.compile(r"[\u4e00-\u9fff]")
 def test_task1_docs_cn_chars_zero():
     for rel in [
         "docs/task1_final_report.md",
-        "docs/task_pure_math_derivations.md",
+        "docs/round24_pure_math_proofs.md",
+        "docs/parallel_p4_r3_proofs.md",
         "docs/task_pure_math_derivations_results.md",
         "docs/task1_lemma_S_results.md",
     ]:

@@ -29,12 +29,17 @@ def run_step(label: str, cmd: list[str]) -> None:
 def check_docs_english_only() -> None:
     print("\n==> Checking English + LaTeX (cn_chars == 0) across core docs & paper")
     targets = [
+        "README.md",
         "docs/task1_final_report.md",
+        "docs/round24_pure_math_proofs.md",
+        "docs/parallel_p4_r3_proofs.md",
         "docs/step2_results.md",
         "docs/step3_lambda_nogo_theorem.md",
         "docs/convention_alignment_table.md",
-        "docs/task_pure_math_derivations.md",
-        "docs/task_paper_polishing_and_engineering.md",
+        "docs/tasks/task_track1_r25a_joint_cancellation.md",
+        "docs/tasks/task_track2_r25b_compact_bridge.md",
+        "docs/tasks/task_track3_p4_r4a_rigorous_clt_gaps.md",
+        "docs/tasks/task_track4_p4_r4b_curved_region3_and_p3.md",
         "paper/main_paper_a.tex",
     ]
     for rel in targets:
