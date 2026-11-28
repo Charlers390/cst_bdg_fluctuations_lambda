@@ -1,0 +1,25 @@
+cn_chars = 0 []
+tags: {'[exact]': 4, '[conditional]': 4, '[diagnostic]': 4, '[open]': 2, '[bound]': 0}
+Theorem 3.1 lines:
+   ### Theorem 3.1 (Dual-Crisis No-Go Theorem for Action-Sourced Everpresent $\Lambda$) `[conditional]`
+   1. Theorem 3.1 is `[conditional]` on the asymptotic positivity and $O(1)$ boundedness of $1 + r(\epsilon)$ in the continuum limit $\bar{N} \to \infty$ (proved in Step 1 for $L \ge L_*$ in the 4D diamond and verified nume
+has display LaTeX: True | inline $ count: 416
+--- N_bar_max (1):
+    2. The nested-cone memory exponents $\hat{\beta}(\epsilon)$ are finite-volume (`N_bar_max = 4,000`) `[diagnostic]` measurements; extrapolating $\hat{\beta}(\epsilon)$ to $\bar{N} \to \infty$ requires 
+--- 4,000 (2):
+    ### 3.1 Nested Past-Lightcone Memory ($M = 120$, $\bar{N}_{\max} = 4,000$)
+    2. The nested-cone memory exponents $\hat{\beta}(\epsilon)$ are finite-volume (`N_bar_max = 4,000`) `[diagnostic]` measurements; extrapolating $\hat{\beta}(\epsilon)$ to $\bar{N} \to \infty$ requires 
+--- 4000 (0):
+--- asymptotic (3):
+    From Step 1 (exact $J^1_\epsilon$ boost-range asymptotics and the 4D non-nested threshold proof) and Step 2 (Mecke quadrature up to $\bar{N} = 10^8$ across 4D Minkowski diamonds, Minkowski past cones,
+    Because Step 2 finite-sample ensembles do not pin down the exact asymptotic constant $1 + r_\infty(\epsilon)$ to high precision, we parameterize $1 + r(\epsilon)$ across a conservative two-decade band
+    1. Theorem 3.1 is `[conditional]` on the asymptotic positivity and $O(1)$ boundedness of $1 + r(\epsilon)$ in the continuum limit $\bar{N} \to \infty$ (proved in Step 1 for $L \ge L_*$ in the 4D diamo
+--- finite-volume (1):
+    2. The nested-cone memory exponents $\hat{\beta}(\epsilon)$ are finite-volume (`N_bar_max = 4,000`) `[diagnostic]` measurements; extrapolating $\hat{\beta}(\epsilon)$ to $\bar{N} \to \infty$ requires 
+--- extrapolat (1):
+    2. The nested-cone memory exponents $\hat{\beta}(\epsilon)$ are finite-volume (`N_bar_max = 4,000`) `[diagnostic]` measurements; extrapolating $\hat{\beta}(\epsilon)$ to $\bar{N} \to \infty$ requires 
+--- conditional (4):
+    **Status**: Tasks 3.1 and 3.2 (Milestone M4 analytical & numerical core) are complete. All analytical scaling identities are tagged `[exact]` or `[conditional]` (explicitly stating the dependence on t
+    ## 2. Exact Lock-Step Scaling and the Dual-Crisis No-Go Theorem `[conditional]`
+    ### Theorem 3.1 (Dual-Crisis No-Go Theorem for Action-Sourced Everpresent $\Lambda$) `[conditional]`
+    1. Theorem 3.1 is `[conditional]` on the asymptotic positivity and $O(1)$ boundedness of $1 + r(\epsilon)$ in the continuum limit $\bar{N} \to \infty$ (proved in Step 1 for $L \ge L_*$ in the 4D diamo

@@ -1,0 +1,51 @@
+{
+  "run_id": "confirmatory_seedsequence_v1",
+  "status": "COMPLETED_PENDING_INDEPENDENT_AUDIT",
+  "protocol_version": "1.1",
+  "master_seed": 20261027,
+  "batches": [
+    1,
+    2,
+    3
+  ],
+  "repetitions_per_cell_per_batch": 100,
+  "schedule_2d": [
+    1000,
+    2500,
+    5000,
+    10000,
+    25000,
+    50000,
+    100000
+  ],
+  "schedule_4d": [
+    1000,
+    2000,
+    4000,
+    8000,
+    12800
+  ],
+  "seed_scheme": "SeedSequence([master_seed,batch_id,geometry_id,grid_id,realization_id]); uint32 first generated state",
+  "bootstrap_scheme": "separate SeedSequence substream; 10000 resamples; percentile J1 CI; BCa 95% and one-sided 99% lower bound for 1+r",
+  "algorithm_checks": "2D Nbar=1000 first three realizations per batch sparse-top3 vs dense/bitset; 4D Nbar=1000 first three per batch dense vs bitset/proper-time; all MYZ fields; tol 1e-7",
+  "main_algorithms": {
+    "diamond_2d": "sparse_bdg_2d_diamond_top3, eps=1",
+    "diamond_4d": "count_intervals_sgemm(max_n=3), eps=1"
+  },
+  "sample_count": 3600,
+  "aggregate_rows": 48,
+  "algorithm_check_rows": 36,
+  "script_sha256": "b7dc16cc4c983891c8839fc30fb188b0d7194d2660eacd8d01dcb1e26643fdc9",
+  "protocol_sha256": "0b7ab4824445e8ab9c7728927250b04e45469dc135a02f7bfa87a3aa7925fe16",
+  "raw_sha256": "e73d8b4df48a118f6335def815c562b29c6128a4ce1057cc6148348e5d262d6d",
+  "aggregate_sha256": "c4a62f9b3461aa29d3aca02e0b3947065e6f00c2bd2d821e819969cac6a8fbee",
+  "algorithm_checks_sha256": "ec0c88c699735e827c20e97003212ff887c0db08e358b60555bbd765ed9de82c",
+  "python": "3.9.7 (tags/v3.9.7:1016ef3, Aug 30 2021, 20:19:38) [MSC v.1929 64 bit (AMD64)]",
+  "numpy": "1.26.4",
+  "scipy": "1.13.1",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "cpu_count": 16,
+  "numpy_blas_config": "Build Dependencies:\n  blas:\n    detection method: pkgconfig\n    found: true\n    include directory: /c/opt/64/include\n    lib directory: /c/opt/64/lib\n    name: openblas64\n    openblas configuration: USE_64BITINT=1 DYNAMIC_ARCH=1 DYNAMIC_OLDER= NO_CBLAS=\n      NO_LAPACK= NO_LAPACKE= NO_AFFINITY=1 USE_OPENMP= SKYLAKEX MAX_THREADS=2\n    pc file directory: C:/opt/64/lib/pkgconfig\n    version: 0.3.23.dev\n  lapack:\n    detection method: internal\n    found: true\n    include directory: unknown\n    lib directory: unknown\n    name: dep2023743449504\n    openblas configuration: unknown\n    pc file directory: unknown\n    version: 1.26.4\nCompilers:\n  c:\n    commands: cl\n    linker: link\n    name: msvc\n    version: 19.29.30153\n  c++:\n    commands: cl\n    linker: link\n    name: msvc\n    version: 19.29.30153\n  cython:\n    commands: cython\n    linker: cython\n    name: cython\n    version: 3.0.8\nMachine Information:\n  build:\n    cpu: x86_64\n    endian: little\n    family: x86_64\n    system: windows\n  host:\n    cpu: x86_64\n    endian: little\n    family: x86_64\n    system: windows\nPython Information:\n  path: C:\\Users\\runneradmin\\AppData\\Local\\Temp\\cibw-run-6u75xfvp\\cp39-win_amd64\\build\\venv\\Scripts\\python.exe\n  version: '3.9'\nSIMD Extensions:\n  baseline:\n  - SSE\n  - SSE2\n  - SSE3\n  found:\n  - SSSE3\n  - SSE41\n  - POPCNT\n  - SSE42\n  - AVX\n  - F16C\n  - FMA3\n  - AVX2\n  - AVX512F\n  - AVX512CD\n  - AVX512_SKX\n  - AVX512_CLX\n  - AVX512_CNL\n  - AVX512_ICL\n\n",
+  "elapsed_s": 4.768431901931763,
+  "statistical_gate_note": "Empirical thresholds are reported; independent audit required. Passing empirical gates does not resolve analytical No-Go items."
+}

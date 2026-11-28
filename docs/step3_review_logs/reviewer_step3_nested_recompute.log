@@ -1,0 +1,44 @@
+[PASS] eta_m=f^(1/(4a+4)) reproduces volume fractions (alpha=0) (max dev 1.11e-16; eta_cuts=[0.562341, 0.66874, 0.769161, 0.840896, 0.914691, 0.960185, 1.0])
+[PASS] eta_m=f^(1/(4a+4)) reproduces volume fractions (alpha=2) (max dev 5.55e-16; eta_cuts=[0.825404, 0.874485, 0.916232, 0.943874, 0.970714, 0.986548, 1.0])
+[PASS] stem invariance n_sub==n_full (alpha=0, fresh seed 987654) (632 pairs)
+[PASS] tau_arr monotone on causal pairs (alpha=0) 
+[PASS] stem invariance n_sub==n_full (alpha=2, fresh seed 314159) (2566 pairs)
+[PASS] tau_arr monotone on causal pairs (alpha=2) 
+[PASS] correlation CSV row count = 2 geom x 3 eps x 21 pairs (126)
+recomputed cone_4d: 85.3s
+[PASS] var/corr CSV matches seed re-derivation [cone_4d eps=1.0] (max dev 1.74e-13, 21 pairs)
+[PASS] var/corr CSV matches seed re-derivation [cone_4d eps=0.5] (max dev 4.55e-13, 21 pairs)
+[PASS] var/corr CSV matches seed re-derivation [cone_4d eps=0.2] (max dev 8.23e-13, 21 pairs)
+recomputed flrw_cone_4d_alpha2: 115.5s
+[PASS] var/corr CSV matches seed re-derivation [flrw_cone_4d_alpha2 eps=1.0] (max dev 9.52e-14, 21 pairs)
+[PASS] var/corr CSV matches seed re-derivation [flrw_cone_4d_alpha2 eps=0.5] (max dev 9.68e-13, 21 pairs)
+[PASS] var/corr CSV matches seed re-derivation [flrw_cone_4d_alpha2 eps=0.2] (max dev 1.07e-12, 21 pairs)
+
+--- fits: archive vs reviewer reproduction vs independent OLS ---
+[cone_4d eps=1.0] beta: archive 0.588274 | repro 0.588274 | OLS 0.5328 ; CI archive [0.4080,0.8558] repro [0.4080,0.8558] ; gamma: archive 0.576396 | repro 0.576396 | OLS 0.5251
+[PASS] fit+bootstrap reproduction (fp summation-order tol 1e-8) [cone_4d eps=1.0] (max dev 8.10e-10)
+[PASS] OLS cross-check within 1.5 se [cone_4d eps=1.0] 
+[cone_4d eps=0.5] beta: archive 0.671243 | repro 0.671243 | OLS 0.6326 ; CI archive [0.4765,0.9468] repro [0.4765,0.9468] ; gamma: archive 0.649883 | repro 0.649883 | OLS 0.6190
+[PASS] fit+bootstrap reproduction (fp summation-order tol 1e-8) [cone_4d eps=0.5] (max dev 4.31e-10)
+[PASS] OLS cross-check within 1.5 se [cone_4d eps=0.5] 
+[cone_4d eps=0.2] beta: archive 0.699623 | repro 0.699623 | OLS 0.6846 ; CI archive [0.5472,0.8890] repro [0.5472,0.8890] ; gamma: archive 0.671597 | repro 0.671597 | OLS 0.6501
+[PASS] fit+bootstrap reproduction (fp summation-order tol 1e-8) [cone_4d eps=0.2] (max dev 2.70e-10)
+[PASS] OLS cross-check within 1.5 se [cone_4d eps=0.2] 
+[flrw_cone_4d_alpha2 eps=1.0] beta: archive 1.160690 | repro 1.160690 | OLS 1.1778 ; CI archive [0.8851,1.5630] repro [0.8851,1.5630] ; gamma: archive 0.998306 | repro 0.998306 | OLS 1.0199
+[PASS] fit+bootstrap reproduction (fp summation-order tol 1e-8) [flrw_cone_4d_alpha2 eps=1.0] (max dev 3.36e-10)
+[PASS] OLS cross-check within 1.5 se [flrw_cone_4d_alpha2 eps=1.0] 
+[flrw_cone_4d_alpha2 eps=0.5] beta: archive 0.658663 | repro 0.658663 | OLS 0.6825 ; CI archive [0.5140,0.8390] repro [0.5140,0.8390] ; gamma: archive 0.622019 | repro 0.622019 | OLS 0.6437
+[PASS] fit+bootstrap reproduction (fp summation-order tol 1e-8) [flrw_cone_4d_alpha2 eps=0.5] (max dev 1.54e-10)
+[PASS] OLS cross-check within 1.5 se [flrw_cone_4d_alpha2 eps=0.5] 
+[flrw_cone_4d_alpha2 eps=0.2] beta: archive 0.563775 | repro 0.563775 | OLS 0.5847 ; CI archive [0.4204,0.7339] repro [0.4204,0.7339] ; gamma: archive 0.526956 | repro 0.526956 | OLS 0.5496
+[PASS] fit+bootstrap reproduction (fp summation-order tol 1e-8) [flrw_cone_4d_alpha2 eps=0.2] (max dev 7.46e-10)
+[PASS] OLS cross-check within 1.5 se [flrw_cone_4d_alpha2 eps=0.2] 
+[PASS] doc table row matches CSV [cone_4d eps=1.0] 
+[PASS] doc table row matches CSV [cone_4d eps=0.5] 
+[PASS] doc table row matches CSV [cone_4d eps=0.2] 
+[PASS] doc table row matches CSV [flrw_cone_4d_alpha2 eps=1.0] 
+[PASS] doc table row matches CSV [flrw_cone_4d_alpha2 eps=0.5] 
+[PASS] doc table row matches CSV [flrw_cone_4d_alpha2 eps=0.2] 
+
+total elapsed 220.4s
+RESULT: ALL PASS

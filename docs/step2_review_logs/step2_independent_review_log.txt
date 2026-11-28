@@ -1,0 +1,98 @@
+STEP 2 INDEPENDENT REVIEW - CONSOLIDATED EXECUTION LOG
+Date: 2026-11-26 (Asia/Shanghai)
+Project: D:\cst_bdg_fluctuations_lambda
+Interpreter: D:\Program Files (x86)\python-3.9.7\python.exe
+  Python 3.9.7 | numpy 1.26.4 | scipy 1.13.1 | mpmath 1.3.0 | matplotlib 3.9.4 | pytest 8.4.2
+  (matches data/step2_ultra_large_n_manifest.json; default PATH python 3.13 lacks scipy and was NOT used)
+Working directory for all commands: D:\cst_bdg_fluctuations_lambda
+
+[CMD 1] python -B scripts\step2_mecke_mpmath_audit.py
+  EXIT=0  (log: step2_mecke_mpmath_audit.log)
+  Minkowski 2D/4D vs 35-digit mpmath, 24 pts: max F rel_err=1.46e-10 (<1e-9), max J1 rel_err=1.50e-14 (<1e-12)
+  4D cone 1D-Mellin vs 3D kink-free alpha=0, 12 pts: max F rel_err=2.46e-04 (<5e-4), max J1 rel_err=1.19e-07 (<1e-6)
+  FLRW alpha=1,2 n=32 vs 40, 18 pts (Nbar 1e4/1e6/1e8, eps 1/0.2/0.05):
+    max J1 rel_diff=8.29e-09 (<1e-8), max S_mean rel_diff=2.99e-06 (<1e-5)
+    at Nbar=1e8 eps=1: J1 rel_diff 8.80e-15 (alpha=1), 8.66e-16 (alpha=2)
+  Regenerated: data/step2_flrw_quadrature_convergence.csv (72 rows), data/step2_mecke_mpmath_audit.json
+  VERDICT: PASS
+
+[CMD 2] CSV cleanliness scan (reviewer inline script)
+  step2_flrw_quadrature_convergence.csv: 72 rows, 0 NaN/Inf, status all CONVERGED_KINK_FREE_DIAGNOSTIC -> PASS
+  step2_exact_j1_scaling.csv: 625 rows, 4 NaN in derived J1_ratio_to_asymp (rows 0/385/480/485;
+    diamond_2d, Nbar=10 or 17.78, eps=1/0.1/0.05; J1_asymp<0 out of asymptotic validity -> intentional nan guard)
+    primary fields F/S/Cov/J1/p_eff all finite; no unconverged markers -> literal no-NaN criterion FAIL (minor, F1)
+
+[CMD 3] python -B scripts\audit_confirmatory_archive_independent.py
+  EXIT=0  (log: audit_confirmatory.log)
+  audit_complete=True  empirical_gate=False  mismatches=0  J1_coverage=33/36
+  hashes_match=True (manifest+runner+preregistration+3 CSVs); 3600 seeds re-derived; 48 aggregates + all BCa replayed
+  precision gate 34/36 (batch_02 diamond_4d Nbar=2000 rel=0.5203%; batch_03 diamond_2d Nbar=1000 rel=0.9618%)
+  bca99 positivity gate 36/36; empirical gate FAIL honestly documented
+  SIDE EFFECT: overwrote docs/step2_confirmatory_independent_audit.md with Chinese (cn_chars=199) -> restored English backup (F3)
+  VERDICT: PASS (integrity); empirical gate FAIL is a disclosed limitation (F4)
+
+[CMD 4] python -B scripts\audit_large_n_archive_independent.py
+  EXIT=0  (log: audit_large_n.log)
+  independent_audit_pass=True  counts=12 agg / 570 raw  mismatches=0
+  hashes=True/True/True  source_consistency all True  max_rel=1.11e-16
+  SIDE EFFECT: overwrote docs/step2_large_n_independent_audit.md with Chinese (cn_chars=179) -> restored English backup (F3)
+  VERDICT: PASS
+
+[CMD 5] python -B docs\step2_review_logs\reviewer_ultra_archive_check.py  (reviewer-written, ultra archive not covered by CMD3/4)
+  EXIT=0  (log: reviewer_ultra_archive_check.log)
+  aggregate_sha256 match=True  raw_sha256 match=True  (90 realizations / 8 cells)
+  seed_mismatches=0  group_counts_ok=True
+  max relative F^2 identity residual=1.04e-11
+  aggregate recomputation mismatches=0  max_relative_recalc_diff=0.0
+  manifest self-checks: dense-vs-sparse 7.4506e-09; mu28-vs-mu36 count diff 0
+  VERDICT: PASS
+  (first run showed 62 seed mismatches due to a bug in the reviewer script's grid index; fixed and rerun -> 0)
+
+[CMD 6] python -B docs\step2_review_logs\reviewer_sparse_selfcheck_rerun.py  (reviewer-written rerun with archived seeds)
+  EXIT=0  (log: reviewer_sparse_selfcheck_rerun.log)
+  4D N=2000 dense vs sparse(mu=28): runner-scope (F,S1,S2,S3,S4) max abs diff=7.4506e-09 (identical to manifest)
+    S6 abs diff=7.45e-08, rel=7.44e-15 (F^2 cancellation, machine precision); S_val rel=6.07e-14
+    -> docs claim "all observables incl. S6 at 7.451e-9" is inaccurate in absolute terms (F2)
+  4D N=20000 mu28 vs mu36: count diff=0, |F36-F28|=0.0 exactly
+  reviewer extra: 2D N=3000 dense vs sparse Top-3: all fields diff=0.0 (bit-for-bit)
+  VERDICT: PASS
+
+[CMD 7] docs language/LaTeX/tag scan (reviewer inline script, after English restore)
+  step2_results.md: cn_chars=0, latex=162, tags exact=3 bound=2 diagnostic=8 open=0
+  step2_error_budget.md: cn_chars=0, latex=100, tags bound=2 diagnostic=8 open=2
+  step2_confirmatory_independent_audit.md: cn_chars=0, latex=4, diagnostic=1
+  step2_large_n_independent_audit.md: cn_chars=0, latex=8, diagnostic=1
+  cited numbers cross-checked: max S rel_err 1.8656e-05 (doc 1.87e-05) OK;
+    tail bounds 2.248e-25 / 7.438e-21 / 1.343e-21 reproduced from 435-row grid OK
+  [open] retained: mu_cut=28 covariance tail bound; interval certification of GL remainders; max_n=1104 eps<<1
+  VERDICT: PASS with findings F1/F2/F3
+
+[CMD 8] python -B scripts\verify_bdg_identities.py
+  EXIT=0  (log: verify_bdg_identities.log)
+  ALL STEP 1 VERIFICATION GATES PASSED; honest flags retained (Phi2_TL_is_certified=False etc.)
+  VERDICT: PASS
+
+[CMD 9] python -m pytest -q
+  EXIT=0  (log: pytest.log)
+  42 passed in 181.04s; 0 failed / 0 errors
+  VERDICT: PASS
+
+[CMD 10] figures verification (visual + header/timestamp checks)
+  fig_step2_exact_j1_scaling.png: converged FLRW alpha=1,2 curves to Nbar=1e8 + ultra MC markers
+    (2D squares to 1e6, 4D circles to 1e5, 4D cone triangles); panel (b) "not a proof of asymptotic limits"
+  fig_step2_large_n_scaling.png (= fig_large_n_scaling.png): ultra MC Delta S with error bars to 1e6/1e5;
+    4D line labeled "Illustrative Reference (1+r=1.25)"
+  fig_step2_myz_decomposition.png: 6-term partition + finite-sample 1+r(eps), "not proof of strict positivity"
+  all 4 PDFs: %PDF-1.4 header + %%EOF present; figure mtimes 11:50:13-11:50:20 > ultra data mtime 11:49:58
+  VERDICT: PASS
+
+FINDINGS
+  F1 minor: 4 intentional NaN guards in derived J1_ratio_to_asymp at small Nbar; undocumented in docs
+  F2 minor: self-check wording claims S/S6 coverage; runner checks F,S1-S4 only; S6 abs diff 7.45e-8 (rel 7.4e-15)
+  F3 moderate: both audit scripts emit hard-coded Chinese Markdown, breaking English-only invariant on rerun;
+     English docs restored from backups (docs/step2_review_logs/*.english_backup.md); scripts need patching
+  F4 known/disclosed: confirmatory empirical gate FAIL (2/36 precision cells; coverage 33/36);
+     mu_cut=28 analytic covariance tail bound remains [open]
+
+OVERALL: PASS (with findings F1-F4; none invalidates a numerical conclusion)
+Report: docs/step2_independent_review.md

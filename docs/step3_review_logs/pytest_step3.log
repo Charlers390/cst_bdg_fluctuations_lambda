@@ -1,0 +1,14 @@
+============================= test session starts =============================
+platform win32 -- Python 3.9.7, pytest-8.4.2, pluggy-1.6.0 -- D:\Program Files (x86)\python-3.9.7\python.exe
+cachedir: .pytest_cache
+rootdir: D:\cst_bdg_fluctuations_lambda
+plugins: anyio-4.12.1
+collecting ... collected 5 items
+
+tests/test_step3_lambda_nogo.py::test_lockstep_algebraic_identity PASSED [ 20%]
+tests/test_step3_lambda_nogo.py::test_three_phase_regions_and_critical_scale PASSED [ 40%]
+tests/test_step3_lambda_nogo.py::test_planck_length_ratio PASSED         [ 60%]
+tests/test_step3_lambda_nogo.py::test_lcdm_matter_era_equation_of_state PASSED [ 80%]
+tests/test_step3_lambda_nogo.py::test_nested_cone_stem_invariance PASSED [100%]
+
+============================== 5 passed in 2.10s ==============================

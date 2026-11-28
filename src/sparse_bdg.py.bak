@@ -1,0 +1,264 @@
+"""
+Large-N sparse BDG action and MYZ variance decomposition engine:
+  1. `sparse_bdg_2d_diamond_top3`:
+     100% exact O(N^{3/2}) null-band + running Top-3 minima algorithm for 1+1D
+     causal diamonds up to N = 10^5+ (zero proper-time cutoff error; finds every single
+     causal pair with interior count n(y, x) in {0, 1, 2} and computes exact MYZ
+     components S1, S2, S3, S4, S6 in O(N) memory).
+  2. `sparse_bdg_4d_proper_time`:
+     Lorentz-invariant proper-time cutoff (0 < tau_{yx} <= tau_max(rho), mu <= mu_cut)
+     combined with 64-bit word-packed bitsets and interleaved-word early stopping at
+     n_4 = 4 for 3+1D causal diamonds up to N = 1.6 * 10^4+.
+"""
+
+from __future__ import annotations
+
+from typing import Tuple
+import numpy as np
+
+from src.sprinkling_engine import SprinklingSample, popcount_uint64_array
+from src.myz_estimators import SingleSprinklingMYZ, bdg_1point_weight_aN
+from src.analytic_kernels import f_smeared as smeared_action_weights_f, get_bdg_coefficients
+
+
+def sparse_bdg_2d_diamond_top3(
+    sample: SprinklingSample,
+) -> Tuple[np.ndarray, SingleSprinklingMYZ]:
+    """
+    Compute the 100% exact local BDG interval abundances (N_0, N_1, N_2) and
+    exact MYZ coincidence-class decomposition (S1, S2, S3, S4, S6) for a 2D causal
+    diamond sprinkling of size up to N = 10^5+ using the null-coordinate running Top-3
+    minima + v-bucketing algorithm in O(N) memory and O(N^{3/2}) time.
+    """
+    N = sample.N
+    a_N = bdg_1point_weight_aN(2, 1.0)
+    if N == 0:
+        return np.zeros(3, dtype=np.int64), SingleSprinklingMYZ(
+            d=2, eps=1.0, N=0, F_val=0.0, S_val=0.0,
+            S1=0.0, S2=0.0, S3=0.0, S4=0.0, S6=0.0
+        )
+
+    if sample.null_uv is not None:
+        u_raw = sample.null_uv[:, 0]
+        v_raw = sample.null_uv[:, 1]
+    else:
+        scale = sample.L / np.sqrt(2.0)
+        u_raw = ((sample.coords[:, 0] + sample.coords[:, 1]) / np.sqrt(2.0)) / scale
+        v_raw = ((sample.coords[:, 0] - sample.coords[:, 1]) / np.sqrt(2.0)) / scale
+
+    order = np.argsort(u_raw)
+    v_s = np.ascontiguousarray(v_raw[order], dtype=np.float64)
+
+    B = max(1, int(2.0 * np.sqrt(N)))
+    bucket_id = np.minimum(B - 1, (v_s * B).astype(np.int32))
+    buckets = [np.where(bucket_id == b)[0] for b in range(B)]
+    W = max(32, int(1.3 * np.sqrt(N)))
+
+    R = np.zeros(N, dtype=np.float64)
+    C_col = np.zeros(N, dtype=np.float64)
+    n0 = 0
+    n1 = 0
+    n2 = 0
+    _, (f0, f1, f2) = get_bdg_coefficients(2)
+
+    for i in range(N - 1):
+        vi = v_s[i]
+        end_a = min(N, i + 1 + W)
+        vj_a = v_s[i + 1 : end_a]
+        rel_idx = np.flatnonzero(vj_a > vi)
+        m1 = 2.0
+        m2 = 2.0
+        m3 = 2.0
+        for r in rel_idx:
+            vj = vj_a[r]
+            if vj >= m3:
+                continue
+            j = i + 1 + r
+            if vj < m1:
+                m3 = m2; m2 = m1; m1 = vj
+                n0 += 1
+                R[i] += f0; C_col[j] += f0
+            elif vj < m2:
+                m3 = m2; m2 = vj
+                n1 += 1
+                R[i] += f1; C_col[j] += f1
+            else:
+                m3 = vj
+                n2 += 1
+                R[i] += f2; C_col[j] += f2
+
+        if end_a < N and m3 > vi:
+            b_low = bucket_id[i]
+            b_high = min(B - 1, int(m3 * B))
+            if b_low == b_high:
+                b_arr = buckets[b_low]
+                cand_j = b_arr[np.searchsorted(b_arr, end_a):]
+            else:
+                parts = [
+                    buckets[b][np.searchsorted(buckets[b], end_a):]
+                    for b in range(b_low, b_high + 1)
+                ]
+                cand_j = np.sort(np.concatenate(parts)) if parts else np.empty(0, dtype=np.int64)
+            if len(cand_j) > 0:
+                vj_b = v_s[cand_j]
+                valid = (vj_b > vi) & (vj_b < m3)
+                cand_j = cand_j[valid]
+                vj_b = vj_b[valid]
+                for idx_k in range(len(cand_j)):
+                    vj = vj_b[idx_k]
+                    if vj >= m3:
+                        continue
+                    j = cand_j[idx_k]
+                    if vj < m1:
+                        m3 = m2; m2 = m1; m1 = vj
+                        n0 += 1
+                        R[i] += f0; C_col[j] += f0
+                    elif vj < m2:
+                        m3 = m2; m2 = vj
+                        n1 += 1
+                        R[i] += f1; C_col[j] += f1
+                    else:
+                        m3 = vj
+                        n2 += 1
+                        R[i] += f2; C_col[j] += f2
+
+    counts = np.array([n0, n1, n2], dtype=np.int64)
+    F_val = float(f0 * n0 + f1 * n1 + f2 * n2)
+    S_val = float(a_N * N + F_val)
+    S1 = float((f0 ** 2) * n0 + (f1 ** 2) * n1 + (f2 ** 2) * n2)
+    S2 = float(np.sum(C_col ** 2)) - S1
+    S3 = float(np.sum(R ** 2)) - S1
+    S4 = float(np.sum(C_col * R))
+    S6 = (F_val ** 2) - (S1 + S2 + S3 + 2.0 * S4)
+
+    return counts, SingleSprinklingMYZ(
+        d=2, eps=1.0, N=N, F_val=F_val, S_val=S_val,
+        S1=S1, S2=S2, S3=S3, S4=S4, S6=S6
+    )
+
+
+def sparse_bdg_4d_proper_time(
+    sample: SprinklingSample,
+    mu_cut: float = 28.0,
+    block_size: int = 2000,
+) -> Tuple[np.ndarray, SingleSprinklingMYZ]:
+    """
+    Compute the local 4D BDG interval abundances (N_0, N_1, N_2, N_3) and MYZ
+    decomposition (S1, S2, S3, S4, S6) using Lorentz-invariant proper-time filtering
+    (0 < tau_{yx}^2 <= tau_max^2 where rho * c_4 * tau_max^4 = mu_cut) and 64-bit
+    bitset intersection with interleaved-word early stopping at n_4 = 4.
+    """
+    N = sample.N
+    a_N = bdg_1point_weight_aN(4, 1.0)
+    if N == 0:
+        return np.zeros(4, dtype=np.int64), SingleSprinklingMYZ(
+            d=4, eps=1.0, N=0, F_val=0.0, S_val=0.0,
+            S1=0.0, S2=0.0, S3=0.0, S4=0.0, S6=0.0
+        )
+
+    coords = sample.coords
+    rho = max(1.0, float(N)) / sample.volume
+    c4 = np.pi / 24.0
+    tau2_max = np.sqrt(mu_cut / (rho * c4))
+
+    n_words = (N + 63) // 64
+    pad_cols = n_words * 64 - N
+
+    t = coords[:, 0]
+    xyz = coords[:, 1:]
+    r2 = np.sum(xyz ** 2, axis=1)
+
+    if N <= 2500:
+        dx2 = (r2[:, None] + r2[None, :]) - 2.0 * (xyz @ xyz.T)
+        dt = t[None, :] - t[:, None]
+        tau2 = (dt ** 2) - dx2
+        C_bool = np.triu((dt > 0.0) & (tau2 > 0.0), k=1)
+        cand_mask = C_bool & (tau2 <= tau2_max)
+        cand_i, cand_j = np.nonzero(cand_mask)
+        cand_i = cand_i.astype(np.int32)
+        cand_j = cand_j.astype(np.int32)
+
+        C_T_bool = np.ascontiguousarray(C_bool.T)
+        if pad_cols > 0:
+            C_pad = np.pad(C_bool, ((0, 0), (0, pad_cols)), constant_values=False)
+            CT_pad = np.pad(C_T_bool, ((0, 0), (0, pad_cols)), constant_values=False)
+        else:
+            C_pad = C_bool
+            CT_pad = C_T_bool
+        fut_bits = np.packbits(C_pad, axis=1, bitorder="little").view(np.uint64)
+        past_bits = np.packbits(CT_pad, axis=1, bitorder="little").view(np.uint64)
+    else:
+        fut_bits = np.zeros((N, n_words), dtype=np.uint64)
+        past_bits = np.zeros((N, n_words), dtype=np.uint64)
+        cand_i_list = []
+        cand_j_list = []
+        for b_start in range(0, N, block_size):
+            b_end = min(N, b_start + block_size)
+            dt = t[None, :] - t[b_start:b_end, None]
+            dx2 = (r2[b_start:b_end, None] + r2[None, :]) - 2.0 * (xyz[b_start:b_end] @ xyz.T)
+            tau2 = (dt ** 2) - dx2
+            C_block = (dt > 0.0) & (tau2 > 0.0)
+            C_pad = np.pad(C_block, ((0, 0), (0, pad_cols)), constant_values=False) if pad_cols > 0 else C_block
+            fut_bits[b_start:b_end] = np.packbits(C_pad, axis=1, bitorder="little").view(np.uint64)
+            ci, cj = np.nonzero(C_block & (tau2 <= tau2_max))
+            cand_i_list.append((ci + b_start).astype(np.int32))
+            cand_j_list.append(cj.astype(np.int32))
+        for b_start in range(0, N, block_size):
+            b_end = min(N, b_start + block_size)
+            dt = t[b_start:b_end, None] - t[None, :]
+            dx2 = (r2[b_start:b_end, None] + r2[None, :]) - 2.0 * (xyz[b_start:b_end] @ xyz.T)
+            C_col_T = (dt > 0.0) & ((dt ** 2) > dx2)
+            C_pad = np.pad(C_col_T, ((0, 0), (0, pad_cols)), constant_values=False) if pad_cols > 0 else C_col_T
+            past_bits[b_start:b_end] = np.packbits(C_pad, axis=1, bitorder="little").view(np.uint64)
+        cand_i = np.concatenate(cand_i_list) if cand_i_list else np.empty(0, dtype=np.int32)
+        cand_j = np.concatenate(cand_j_list) if cand_j_list else np.empty(0, dtype=np.int32)
+
+    f_weights = smeared_action_weights_f(np.arange(4, dtype=np.int32), d=4, eps=1.0)
+    counts = np.zeros(4, dtype=np.int64)
+    R = np.zeros(N, dtype=np.float64)
+    C_col = np.zeros(N, dtype=np.float64)
+
+    chunk_p = 50000
+    for p_start in range(0, len(cand_i), chunk_p):
+        p_end = min(len(cand_i), p_start + chunk_p)
+        ii = cand_i[p_start:p_end]
+        jj = cand_j[p_start:p_end]
+        n_acc = np.zeros(len(ii), dtype=np.int32)
+
+        for stride_offset in range(4):
+            w_slice = slice(stride_offset, n_words, 4)
+            inter_sub = fut_bits[ii, w_slice] & past_bits[jj, w_slice]
+            n_acc += popcount_uint64_array(inter_sub)
+            keep = n_acc < 4
+            if not np.any(keep):
+                ii = ii[:0]
+                jj = jj[:0]
+                n_acc = n_acc[:0]
+                break
+            if not np.all(keep):
+                ii = ii[keep]
+                jj = jj[keep]
+                n_acc = n_acc[keep]
+
+        if len(n_acc) > 0:
+            for k in range(4):
+                m_k = (n_acc == k)
+                cnt_k = int(np.sum(m_k))
+                if cnt_k > 0:
+                    counts[k] += cnt_k
+                    wk = f_weights[k]
+                    np.add.at(R, ii[m_k], wk)
+                    np.add.at(C_col, jj[m_k], wk)
+
+    F_val = float(np.sum(counts * f_weights))
+    S_val = float(a_N * N + F_val)
+    S1 = float(np.sum(counts * (f_weights ** 2)))
+    S2 = float(np.sum(C_col ** 2)) - S1
+    S3 = float(np.sum(R ** 2)) - S1
+    S4 = float(np.sum(C_col * R))
+    S6 = (F_val ** 2) - (S1 + S2 + S3 + 2.0 * S4)
+
+    return counts, SingleSprinklingMYZ(
+        d=4, eps=1.0, N=N, F_val=F_val, S_val=S_val,
+        S1=S1, S2=S2, S3=S3, S4=S4, S6=S6
+    )

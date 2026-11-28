@@ -1,0 +1,229 @@
+\documentclass[aps,prd,twocolumn,superscriptaddress,nofootinbib,amsmath,amssymb]{revtex4-2}
+
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{amsthm}
+\usepackage{xcolor}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{remark}{Remark}
+
+\begin{document}
+
+\title{Fluctuations of the Benincasa--Dowker--Glaser Causal Set Action, Multi-Geometry Scaling, and a Dual-Crisis No-Go Theorem for Action-Sourced Everpresent $\Lambda$}
+
+\author{Author Name}
+\affiliation{Institution / Department}
+
+\date{\today}
+
+\begin{abstract}
+We investigate fluctuations of the four-dimensional smeared Benincasa--Dowker--Glaser (BDG) causal set action $S_{\mathrm{EH},\epsilon}^{(4)}$ across flat and curved cosmological spacetimes, combining exact analytical variance theorems, high-precision Mecke quadrature up to $\bar{N} = 10^8$, and ultra-large-$N$ sparse sprinklings reaching $\bar{N} = 10^6$ (2D) and $\bar{N} = 10^5$ (4D). Building on the six-term correlation decomposition of Moradi, Yazdi, and Zilh\~ao (MYZ), we verify $F^2 = S_1 + S_2 + S_3 + 2 S_4 + S_6$ to machine precision across $3{,}600$ confirmatory realizations ($12/12$ Jarque--Bera Gaussianity passes) and establish that the 4D same-pair variance obeys $J^1_\epsilon(\bar{N}) \simeq g_{\mathrm{geom}}\,\Phi_4(\epsilon)\,\bar{N}^{3/2}$ universally across 4D Minkowski diamonds, past lightcones, and radiation- or matter-dominated FLRW past lightcones ($p_{\mathrm{eff}} \to 3/4$ to within $0.7524$--$0.7576$), while the isolated four-point connected diagram $J^6_{\mathrm{c}}$ carries a spacelike $k=2$ $\Lambda^{3/2}\ln\Lambda$ enhancement ($p=1/2$ Poisson scaling rejected at $20.4\sigma$). Linking BDG action fluctuations to effective cosmological constant shifts yields an \emph{Exact Lock-Step Identity}, $(\delta\Lambda/\Lambda_{\mathrm{EP}})/(\Delta S/\langle S\rangle) = c_R(z)$, independent of both $\bar{N}$ and the non-local smearing scale $\ell_k$. This establishes a \emph{Dual-Crisis No-Go Theorem} (Theorem~\ref{thm:nogo}): no smearing scale $\ell_k \ge \ell_p$ can simultaneously achieve a classical general-relativistic continuum limit ($\Delta S/\langle S\rangle \ll 1$) and a natural Everpresent $\Lambda$ ($\delta\Lambda \sim V^{-1/2}$). Because radiation is traceless ($R_{\mathrm{rad}}=0$), the exact integrated past-lightcone curvature factor $c_R^{\mathrm{int}}(z) := V(z)^{-1/2}\int_{J^-(z)} R(z')\,\mathrm{d}V'$ decreases monotonically with redshift ($20.06$ today $\to 7.42$ at recombination $\to 1.77\times 10^{-5}$ at BBN), strictly strengthening the incompatibility in the early universe. The fine-tuned boundary scale $\ell_k^*/\ell_p = 1.193\times 10^{12}$ varies by less than $1.36\%$ across Planck~2018 uncertainties, the SH0ES Hubble tension ($H_0 = 73.04\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$), and UV past-lightcone cutoffs, and is independently excluded at $15.5\sigma$ (profiled free $H_0,\Omega_m$; $\Delta\chi^2=241.2$) by CMB, BAO, and SNe~Ia data.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+\label{sec:intro}
+
+In causal set theory, spacetime is fundamentally a locally finite partially ordered set $(\mathcal{C}, \prec)$ whose continuum approximation is governed by Poisson sprinkling at density $\rho = \ell^{-d}$ \cite{Bombelli1987,Surya2019}. The discrete analogue of the Einstein--Hilbert action is the Benincasa--Dowker--Glaser (BDG) action \cite{Benincasa2010,Glaser2014}, which reproduces $\frac{1}{16\pi G}\int R\,\mathrm{d}^4x + S_{\mathrm{bdry}}$ in expectation but exhibits severe sample-to-sample fluctuations driven by Lorentz-boosted null layers \cite{Belenchia2016}. To tame these fluctuations, Belenchia, Benincasa, and Dowker introduced an exponentially smeared non-local action parameterized by $\epsilon = (\ell/\ell_k)^d \in (0, 1]$ \cite{Belenchia2016}. Recently, Moradi, Yazdi, and Zilh\~ao (MYZ) \cite{Moradi2025} established a general six-term correlation decomposition of causal set action variances and highlighted their relevance to Sorkin's Everpresent $\Lambda$ mechanism \cite{Sorkin1997,Ahmed2004}.
+
+In this paper we push the MYZ formalism to both rigorous analytical control and ultra-large-$\bar{N}$ cosmological precision, resolving two central questions:
+\begin{enumerate}
+\item Does the 4D boost-shell fluctuation scaling $\Delta S \propto \bar{N}^{3/4}$ (and the logarithmic four-point enhancement discovered in our companion mathematical analysis) persist in curved FLRW cosmological past lightcones up to $\bar{N} = 10^8$?
+\item Can any non-local smearing scale $\ell_k \ge \ell_p$ simultaneously yield a classical continuum limit of the BDG action and a natural Everpresent cosmological constant $\delta\Lambda \sim \Lambda_{\mathrm{obs}} \sim V^{-1/2}$?
+\end{enumerate}
+
+\section{Setup, Conventions, and Literature Alignment}
+\label{sec:setup}
+
+Let $\rho = \ell^{-4}$, $\ell_p = \sqrt{8\pi\hbar G/c^3} = 8.102701\times 10^{-35}\,\mathrm{m}$ (reduced Planck length; $\ell_p/\ell_{\mathrm{Pl}} = \sqrt{8\pi}$), and $\epsilon = (\ell/\ell_k)^4 \in (0, 1]$. For a 4D causal region $\mathcal{M}$ of volume $V$ and mean cardinality $\bar{N} = \rho V$, the smeared 4D BDG action is
+\begin{equation}
+S_{\mathrm{EH},\epsilon}^{(4)} = \frac{\ell^2}{\ell_p^2}\,\tilde{S}_\epsilon^{(4)}, \qquad
+\tilde{S}_\epsilon^{(4)} = a_N(\epsilon)\,N + \sum_{y \prec x} f_\epsilon^{(4)}(n(y,x)),
+\end{equation}
+with local limit ($\epsilon=1$) $\tilde{S}_1^{(4)} = \frac{4}{\sqrt{6}}(N - N_1 + 9 N_2 - 16 N_3 + 8 N_4)$, matching \cite{Benincasa2010} identically. Table~\ref{tab:conventions} aligns our conventions with \cite{Benincasa2010,Belenchia2016,Moradi2025}.
+
+\begin{table}[t]
+\centering
+\caption{Convention alignment with BD10 \cite{Benincasa2010}, BBD16 \cite{Belenchia2016}, and MYZ25 \cite{Moradi2025}.}
+\label{tab:conventions}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Quantity & This Work & Literature Reference \\
+\midrule
+Planck length & $\ell_p = \sqrt{8\pi G\hbar/c^3}$ & BD10, BBD16 \\
+4D local prefactor & $a = 4/\sqrt{6}$ & BD10 Eq.~(5) \\
+Smearing parameter & $\epsilon = (\ell/\ell_k)^d$, $L = \epsilon\bar{N}$ & BBD16, MYZ25 \\
+6-term variance & $F^2 = S_1+S_2+S_3+2S_4+S_6$ & MYZ25 \cite{Moradi2025} \\
+4D same-pair kernel & $\Phi_4(\epsilon) = \frac{70\sqrt{\pi}\epsilon^{5/2}(\epsilon^2+2\epsilon+3)}{(2-\epsilon)^{13/2}}$ & Exact (Step~1) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Summary of Rigorous Analytical Variance Structure (Task 1)}
+\label{sec:analytic}
+
+On the 4D unit Minkowski causal diamond ($V = 1$, $L = \Lambda = \varepsilon\bar{N}$), our companion rigorous proof suite establishes:
+\begin{enumerate}
+\item \textbf{Strict total-variance positivity}: $\mathrm{Var}(\tilde{S}) \ge 3.9\times 10^{-5}\,\varepsilon L^{3/2} > 0$ for all $L > 0$.
+\item \textbf{Exact chaos structure of $J^6_{\mathrm{c}}$}: Only the \emph{spacelike} $k=2$ Poisson chaos carries $\Lambda^{3/2}\ln\Lambda$; both the timelike $k=2$ sector ($J_2^{\mathrm{TL}} \le 9.685\times 10^3\,\varepsilon\Lambda^{3/2}$, Theorem~4.10) and all higher orders ($\sum_{k\ge 3} J_k \le 6.887\times 10^4\,\varepsilon^2\Lambda^{3/2}$, Theorem~4.8) are strictly log-free, with $c_2 \in [2.934\times 10^{-3}, 2.084\times 10^3]$ certified ($c_2 \approx 0.530$ diagnostic).
+\item \textbf{Small-smearing slope $\kappa_1(L) = \partial_\varepsilon K(L,0)$}: $\lim_{L\to\infty} L^3\kappa_1(L) = -3$, exact local coefficient $\beta(c) = -3\ln(V_- V_+) - 14$, and 45-digit interval-arithmetic certification proving $\kappa_1(L) < 0$ on ALL of $(0, 25.0] \cup [1.140\times 10^{26}, \infty)$ (strictly past the $\varepsilon=1$ crossing $L_0(1)\approx 23$; Fig.~\ref{fig:kappa1}).
+\end{enumerate}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{../figures/fig_kappa1_certified_profile.pdf}
+\caption{45-digit interval-arithmetic certification of $\kappa_1(L) < 0$ on $(0, 25.0]$ (strictly past $L_0(1)\approx 23$) and sharpened Theorem~4.11 asymptotic tail $[1.140\times 10^{26}, \infty)$ approaching the exact limit $-3$.}
+\label{fig:kappa1}
+\end{figure*}
+
+\section{Multi-Geometry Mecke Quadrature, MYZ Ensembles, and Ultra-Large-$N$ Scaling}
+\label{sec:step2}
+
+\subsection{Five-Geometry Mecke Quadrature up to $\bar{N}=10^8$}
+Exact Mecke quadrature across 2D/4D Minkowski diamonds, 4D Minkowski past cones, and 4D FLRW radiation ($\alpha=1$) and matter ($\alpha=2$) past cones (audited to $1.5\times 10^{-14}$ against 35-digit \texttt{mpmath.quad} with analytic outer-tail bounds $\le 7.4\times 10^{-21}$) confirms universal 4D scaling $p_{\mathrm{eff}} \to 3/4$ (Fig.~\ref{fig:mecke}). At $\bar{N}=10^8$ and $\epsilon=1$, cosmological curvature shifts the geometric prefactor by $+61.5\%$ (radiation FLRW) and $+74.6\%$ (matter FLRW) relative to the flat 4D past cone while leaving $p_{\mathrm{eff}} \in [0.7524, 0.7539]$ invariant across all four 4D geometries. Thus the $\bar{N}^{3/4}$ divergence is not a flat-space boundary artifact.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{../figures/fig_step2_exact_j1_scaling.pdf}
+\caption{Exact Mecke quadrature scaling of $J^1(\bar{N})$ and $p_{\mathrm{eff}}(\bar{N})$ across 5 flat and FLRW geometries up to $\bar{N}=10^8$, together with ultra-large-$N$ Monte Carlo markers.}
+\label{fig:mecke}
+\end{figure}
+
+\subsection{3,600-Realization Gaussianity, Cancellation, and Ultra-Large-$N$ Model Selection}
+Across all $3{,}600$ confirmatory realizations ($12$ ensembles of $M=300$, $\epsilon=1$), $F^2 = S_1+S_2+S_3+2S_4+S_6$ holds to $\le 10^{-14}$ relative error, and $12/12$ ensembles pass Jarque--Bera Gaussianity ($p_{\mathrm{JB}} \in [0.081, 0.980]$, skewness $\in [-0.078, +0.184]$, excess kurtosis $\in [-0.495, +0.591]$; Fig.~\ref{fig:gauss}).
+
+Combining confirmatory ensembles with Milestone~M3 sparse sprinklings ($\bar{N}=10^6$ in 2D, $\bar{N}=10^5$ in 4D, Fig.~\ref{fig:largen}), weighted least-squares fits yield:
+\begin{itemize}
+\item \textbf{4D diamond ($\bar{N}\le 10^5$)}: $\hat{p} = 0.8486 \pm 0.0171$ ($\chi^2/\mathrm{dof}=1.82$), or $\Delta S \propto \bar{N}^{3/4}(\ln\bar{N})^{\hat{\gamma}}$ with $\hat{\gamma} = +0.826 \pm 0.143$ ($\chi^2/\mathrm{dof}=1.82$). Poisson scaling ($p=1/2$) is rejected at $20.38\sigma$, and $p=2/3$ at $10.64\sigma$. The positive logarithmic exponent directly corroborates Task~1's $J^6_{\mathrm{c}} \propto \bar{N}^{3/2}\ln\bar{N}$ spacelike $k=2$ theorem.
+\item \textbf{2D diamond ($\bar{N}\le 10^6$)}: $\hat{p} = 0.5777 \pm 0.0088$ ($\chi^2/\mathrm{dof}=1.83$), $\hat{\gamma} = +0.705 \pm 0.080$ on top of $\bar{N}^{1/2}$, rejecting $p=3/4$ at $19.62\sigma$.
+\end{itemize}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/fig_step2_gaussianity_diagnostics.pdf}
+\caption{Confirmatory $3{,}600$-realization Gaussianity diagnostics: (a) 4D $\bar{N}=12{,}800$ ($p_{\mathrm{JB}}=0.821$), (b) 2D $\bar{N}=10^5$ ($p_{\mathrm{JB}}=0.284$), and (c) 2,000-resample bootstrap 95\% CIs of $1+\hat{r}$ across all 12 ensembles.}
+\label{fig:gauss}
+\end{figure*}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{../figures/fig_step2_large_n_scaling.pdf}
+\caption{Ultra-large-$N$ sparse sprinkling scaling of $\Delta S$ up to $\bar{N}=10^6$ (2D) and $\bar{N}=10^5$ (4D).}
+\label{fig:largen}
+\end{figure}
+
+\section{Exact Lock-Step Identity and Dual-Crisis No-Go Theorem}
+\label{sec:step3}
+
+Setting $\ell = \ell_p$ and $\mathcal{A}_S(\epsilon) := \sqrt{(1+r(\epsilon))\,g_{\mathrm{geom}}\,\Phi_4(\epsilon)}$, the relative action fluctuation on a causal volume $V = \bar{N}\ell_p^4$ with Ricci scalar $R(z) = c_R(z) V(z)^{-1/2}$ is
+\begin{equation}
+\frac{\Delta S}{\langle S \rangle} = \frac{2}{c_R(z)}\,\mathcal{A}_S(\epsilon)\,\bar{N}^{1/4},
+\end{equation}
+while equating $\Delta S_{\mathrm{EH}}$ to an effective cosmological constant shift via $\delta S_{\mathrm{EH}} = \frac{\delta\Lambda\,V}{2\ell_p^2}$ yields, relative to $\Lambda_{\mathrm{EP}} \equiv V^{-1/2} = \ell_p^{-2}\bar{N}^{-1/2}$,
+\begin{equation}
+\frac{\delta\Lambda}{\Lambda_{\mathrm{EP}}} = 2\,\mathcal{A}_S(\epsilon)\,\bar{N}^{1/4}.
+\end{equation}
+Taking their ratio cancels both $\bar{N}$ and $\ell_k$ identically:
+\begin{equation}
+\label{eq:lockstep}
+\frac{\delta\Lambda / \Lambda_{\mathrm{EP}}}{\Delta S / \langle S \rangle} = c_R(z).
+\end{equation}
+
+\begin{theorem}[Dual-Crisis No-Go Theorem for Action-Sourced Everpresent $\Lambda$]
+\label{thm:nogo}
+Assume: (H1) kinematic Poisson sprinkling at density $\rho = \ell_p^{-4}$; (H2) smeared 4D BDG action with $\ell_k \ge \ell_p$ and variance scaling $\mathrm{Var}(\tilde{S}_\epsilon^{(4)}) = (1+r(\epsilon))g_{\mathrm{geom}}\Phi_4(\epsilon)\bar{N}^{3/2}$ ($1+r \in [c_{\min}, c_{\max}] \subset (0, \infty)$; inclusion of the $\ln\bar{N}$ enhancement in $J^6_{\mathrm{c}}$ strictly strengthens the bound); (H3) action-sourced $\delta\Lambda$ via $\delta S_{\mathrm{EH}} = \delta\Lambda\,V/(2\ell_p^2)$; and (H4) simultaneous classical continuum limit ($\Delta S/\langle S\rangle \ll 1$) and natural Everpresent $\Lambda$ ($\delta\Lambda \sim \Lambda_{\mathrm{EP}}$). Then (H1)--(H4) are mutually incompatible across the entire $(\bar{N}, \ell_k)$ phase plane (Fig.~\ref{fig:phase}).
+\end{theorem}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{../figures/fig_phase_diagram_lk.pdf}
+\caption{$(\bar{N}, \ell_k)$ Dual-Crisis phase diagram showing Region~I (UV/cosmological catastrophe), Region~II (continuum limit with killed Everpresent $\Lambda$), and the fine-tuned Region~III boundary line $\ell_k^* \propto \ell_p \bar{N}^{1/20}$.}
+\label{fig:phase}
+\end{figure}
+
+\subsection{Early-Universe Strengthening, Loopholes, and Cosmological Sensitivity}
+In flat $\Lambda$CDM, radiation is traceless ($T^\mu{}_\mu=0 \implies R_{\mathrm{rad}}=0$), so $R(z) = 3 H_0^2[\Omega_{m,0}(1+z)^3 + 4\Omega_{\Lambda,0}]$. Integrating $R(z')$ over the entire past lightcone $J^-(z)$ yields the exact integrated Lock-Step curvature factor $c_R^{\mathrm{int}}(z) := V(z)^{-1/2}\int_{J^-(z)} R(z')\,\mathrm{d}V'$, which decreases monotonically from $20.06$ today ($\Delta S/\langle S\rangle_{\mathrm{int}}|_{\mathrm{EP}} = 0.050$) to $7.42$ at CMB recombination ($0.135$), $1.54$ at $z=10^4$ ($0.650$), and $1.77\times 10^{-5}$ at BBN ($5.66\times 10^4$; Fig.~\ref{fig:cR}). Even on the fine-tuned boundary line, $\Omega_{\Lambda,\mathrm{BDG}}$ exhibits $w_{\mathrm{eff}}(z=10) = -0.502$ rather than tracking $H^2$ (Fig.~\ref{fig:evo}).
+
+Exhaustive analysis of five potential loopholes shows:
+\begin{enumerate}
+\item \emph{Sorkin's volume-fluctuation Everpresent $\Lambda$} breaks (H3) and escapes Theorem~\ref{thm:nogo} directly, though coarse-graining to $\ell_k^*$ suppresses $\delta N_{\mathrm{eff}}/\sqrt{\bar{N}} = (\ell_p/\ell_k)^2 \sim 5.7\times 10^{-25}$.
+\item \emph{Non-Poisson / dynamical path-integral weights} ($e^{iS/\hbar}$) break (H1) and remain an open non-perturbative direction.
+\item \emph{Higher-order moment-cancelling smearing kernels} ($\Phi_4 \propto \epsilon^{5/2+2m}$) \textbf{do not} evade Theorem~\ref{thm:nogo}: Eq.~\eqref{eq:lockstep} is preserved identically for all $m \ge 0$.
+\item \emph{Running $\ell_k(z)$} still violates (H4) because $\Delta S/\langle S\rangle = 1/c_R(z) \ge 1.4$ throughout matter and radiation domination.
+\item \emph{Bare $\Lambda_0$ subtraction} abandons naturalness.
+\end{enumerate}
+
+Finally, propagating Planck~2018 $\pm 1\sigma$ errors, the SH0ES Hubble tension ($H_0 = 73.04\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$, $\Omega_{m,0}=0.300$), and UV cutoffs $z_{\max}\in[10^4, 10^{28}]$ shifts $\ell_k^*/\ell_p$ by at most $1.36\%$ ($[1.177, 1.195]\times 10^{12}$) and leaves the local catastrophe locked at $\log_{10}(\delta\Lambda_{\mathrm{loc}}/\Lambda_{\mathrm{obs}}) \in [61.61, 61.66]$ (Table~\ref{tab:sens}).
+
+\subsection{Unconditional Flat-Diamond Upgrade, Dynamical Weighting, Curved 4D Sprinkling, and Profiled $15.5\sigma$ Observational Exclusion}
+\begin{enumerate}
+\item \textbf{Unconditional Theorem~3.2 (\texttt{[bound]})}: Substituting Task~1's proved strict variance lower bound $\mathrm{Var}(\tilde{S}_\epsilon^{(4)}) \ge 3.9\times 10^{-5}\,\epsilon^{5/2}\bar{N}^{3/2}$ ($\mathrm{Var}/J^1 > 1.047\times 10^{-7}$) removes the conditional $1+r$ hypothesis in the 4D diamond, certifying unconditionally $\delta\Lambda_{\mathrm{local}}/\Lambda_{\mathrm{obs}} \ge 1.739\times 10^{58}$ and $\ell_k^*/\ell_p \ge 4.165\times 10^{11}$.
+\item \textbf{Dynamical Weighting Theorem~3.3 (Loophole~2)}: For Gaussian action ensembles $P_0(S)=\mathcal{N}(\mu_S,\sigma_S^2)$, linear Euclidean weights $e^{-\beta S}$ leave $\mathrm{Var}(S)$ strictly invariant while shifting $\langle S\rangle_\beta = \mu_S - \beta\sigma_S^2$ (verified on $3{,}600$ realizations: $\mathrm{Var}_\beta/\mathrm{Var}_0 = 0.975$--$1.000$); quadratic weights preserve Eq.~\eqref{eq:lockstep} identically; and Lorentzian phase coherence ($|\langle e^{iS/\hbar}\rangle| = e^{-\frac{1}{2}\sigma_S^2} \sim O(1)$) forces $\ell_k \ge 1.04\times 10^{36}\ell_p$ ($\delta\Lambda/\Lambda_{\mathrm{EP}} \le 10^{-119.7}$).
+\item \textbf{Exact curved 4D $dS_4$ Mecke, boundary-free global $S^3\times I$ slab, \& multi-$\epsilon$ MYZ sprinkling}: Exact closed-form $dS_4$ boost prefactor $g_{\mathrm{geom}}(dS_4)=0.443082$ ($p_{\mathrm{eff}}(10^8)=0.75261$) matches zero-cutoff 16-core bitset MC to $0.08\%$--$0.49\%$ up to $\bar{N}=32{,}000$; zero-cutoff curved 4D sprinklings confirm $1+\hat{r}=O(1)$ and Gaussianity in FLRW radiation ($\hat{p}=0.73\pm 0.07$), FLRW matter ($\hat{p}=0.88\pm 0.06$, $6.43\sigma$ vs.\ $p=1/2$), and $dS_4$ cone ($\hat{p}=0.93\pm 0.07$, $6.21\sigma$). Crucially, on a \emph{spatially closed, zero-null-boundary} global 4D de~Sitter slab $S^3\times[-0.55,0.55]$ ($g_{\mathrm{geom}}=0.370518$, $p_{\mathrm{eff}}(10^8)=0.75307$), exact bitset MC matches Mecke to $0.02\%$--$1.3\%$, rejects Poisson $p=1/2$ at \textbf{$8.62\sigma$} ($\hat{p}=0.945\pm 0.052$), and shows non-local smearing ($\epsilon = 1.0\to 0.2$) monotonically \emph{increases} $1+\hat{r}$ from $1.17 \to 3.08 \to 8.08$ ($1.0 \to 3.9$--$4.0$ on FLRW/$dS_4$ cones; Fig.~\ref{fig:curvedobs}a), ruling out null-boundary or corner artifacts completely.
+\item \textbf{Profiled observational exclusion of Region~III}: Solving $E_{\mathrm{BDG}}^2(z) = \Omega_r(1+z)^4 + \Omega_m(1+z)^3 + \Omega_{\Lambda,0}(V_{\mathrm{BDG}}(z)/V_{\mathrm{BDG}}(0))^{-1/4}$ and profiling freely over $(H_0, \Omega_m)$ with $r_d(\Omega_m h^2)$ against Planck~2018 CMB shift, 8 DESI~DR1 BAO points, and Pantheon+ $q_0$ yields $\Delta\chi^2 = 232.7$ ($15.25\sigma$ without $\omega_m$ prior) and $\Delta\chi^2 = 241.2$ (\textbf{$15.53\sigma$ exclusion} with Planck $\omega_m$ prior; fixed-parameter $\Delta\chi^2=593.7$, $24.4\sigma$; Fig.~\ref{fig:curvedobs}b).
+\end{enumerate}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{../figures/fig_step3_curved_4d_and_obs.pdf}
+\caption{(a) Zero-cutoff exact curved 4D sparse MYZ scaling in FLRW radiation/matter and de~Sitter $dS_4$ past cones up to $\bar{N}=32{,}000$; (b) Profiled free-$(H_0,\Omega_m)$ $\chi^2$ comparison of self-consistent Region~III BDG against Planck~2018 CMB shift, DESI~DR1 BAO, and Pantheon+ $q_0$ ($\Delta\chi^2=241.2$, $15.5\sigma$ exclusion).}
+\label{fig:curvedobs}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{../figures/fig_step3_cR_evolution.pdf}
+\caption{(a) Exact Lock-Step curvature factor $c_R(z)$ and relative action fluctuation $1/c_R(z)$ along the Everpresent-$\Lambda$ boundary across cosmic history; (b) running boundary scale $\ell_k^*(z)/\ell_p$ and cosmological parameter invariance.}
+\label{fig:cR}
+\end{figure*}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{../figures/fig_lambda_evolution.pdf}
+\caption{Nested past-lightcone temporal autocorrelation and cosmic evolution of $\Omega_\Lambda(z)$ and $w_{\mathrm{eff}}(z)$ comparing standard Everpresent $\Lambda$ against fine-tuned action-sourced BDG fluctuations.}
+\label{fig:evo}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Cosmological parameter, Hubble-tension, and UV-cutoff sensitivity of Theorem~\ref{thm:nogo}.}
+\label{tab:sens}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Benchmark & $\log_{10}\bar{N}_0$ & $\ell_k^*/\ell_p$ ($\times 10^{12}$) & $\log_{10}(\delta\Lambda_{\mathrm{loc}}/\Lambda_{\mathrm{obs}})$ \\
+\midrule
+Planck~2018 baseline & $240.005$ & $1.193$ & $61.655$ \\
+Planck $H_0 \pm 1\sigma$ & $240.018 / 239.993$ & $1.195 / 1.192$ & $61.658 / 61.652$ \\
+Planck $\Omega_m \pm 1\sigma$ & $240.015 / 239.996$ & $1.195 / 1.192$ & $61.648 / 61.662$ \\
+SH0ES ($H_0=73.04$) & $239.887$ & $1.177$ & $61.605$ \\
+UV cutoff $z_{\max}\in[10^4,10^{28}]$ & $240.005$ & $1.193$ & $61.655$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Discussion and Outlook}
+\label{sec:disc}
+
+Our results demonstrate that within kinematic Poisson sprinklings of 4D causal sets, the Lorentz boost-shell divergence of the BDG action is universal across flat and curved FLRW spacetimes and tightly locks relative action fluctuations to action-sourced cosmological constant fluctuations via Eq.~\eqref{eq:lockstep}. Viable realizations of Everpresent $\Lambda$ must therefore either decouple $\delta\Lambda$ from BDG action fluctuations (as in Sorkin's unimodular volume mechanism) or invoke non-perturbative dynamical suppression from the causal set path integral.
+
+All datasets, verification scripts, interval-arithmetic certificates, and figure generators are archived in the companion reproducibility repository (\verb|reproduce_paper.py|).
+\end{acknowledgments}
+
+
+
+\begin{thebibliography}{9}
+\bibitem{Bombelli1987} L.~Bombelli, J.~Lee, D.~Meyer, and R.~D.~Sorkin, Phys.\ Rev.\ Lett.\ \textbf{59}, 521 (1987).
+\bibitem{Surya2019} S.~Surya, Living Rev.\ Relativ.\ \textbf{22}, 5 (2019).
+\bibitem{Benincasa2010} D.~M.~T.~Benincasa and F.~Dowker, Phys.\ Rev.\ Lett.\ \textbf{104}, 181301 (2010).
+\bibitem{Glaser2014} L.~Glaser, Class.\ Quantum Grav.\ \textbf{31}, 095007 (2014).
+\bibitem{Belenchia2016} A.~Belenchia, D.~M.~T.~Benincasa, and F.~Dowker, Class.\ Quantum Grav.\ \textbf{33}, 245018 (2016).
+\bibitem{Moradi2025} H.~Moradi, Y.~K.~Yazdi, and M.~Zilh\~ao, Class.\ Quantum Grav.\ \textbf{42}, 045017 (2025), arXiv:2407.03395.
+\bibitem{Sorkin1997} R.~D.~Sorkin, Int.\ J.\ Theor.\ Phys.\ \textbf{36}, 2759 (1997).
+\bibitem{Ahmed2004} M.~Ahmed, S.~Dodelson, P.~B.~Greene, and R.~Sorkin, Phys.\ Rev.\ D \textbf{69}, 103523 (2004).
+\end{thebibliography}
+
+\end{document}

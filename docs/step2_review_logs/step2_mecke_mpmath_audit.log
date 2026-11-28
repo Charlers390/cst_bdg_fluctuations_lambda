@@ -1,0 +1,28 @@
+=== 1. Independent 35-digit mpmath audit of 2D/4D Minkowski diamond Mecke quadrature ===
+  Checked 24 (geom, n_bar, eps) points: max F rel_err=1.46e-10, max J1 rel_err=1.50e-14
+
+=== 2. Independent cross-check: 4D cone (1D Mellin) vs FLRW alpha=0 (3D kink-free) ===
+  Checked 12 4D cone points (1D vs 3D alpha=0): max F rel_err=2.46e-04, max J1 rel_err=1.19e-07
+
+=== 3. FLRW (alpha=1, 2) kink-free grid-refinement convergence table ===
+  alpha=1, nb=1e+04, eps=1.00: n=32 vs 40 -> J1 rel_diff=7.85e-15, S_mean rel_diff=5.19e-10 (S=552.1581)
+  alpha=2, nb=1e+04, eps=1.00: n=32 vs 40 -> J1 rel_diff=4.21e-15, S_mean rel_diff=2.24e-11 (S=736.8191)
+  alpha=1, nb=1e+04, eps=0.20: n=32 vs 40 -> J1 rel_diff=2.10e-09, S_mean rel_diff=1.79e-10 (S=628.9699)
+  alpha=2, nb=1e+04, eps=0.20: n=32 vs 40 -> J1 rel_diff=2.63e-11, S_mean rel_diff=5.22e-11 (S=718.1648)
+  alpha=1, nb=1e+04, eps=0.05: n=32 vs 40 -> J1 rel_diff=7.73e-09, S_mean rel_diff=5.94e-11 (S=655.9941)
+  alpha=2, nb=1e+04, eps=0.05: n=32 vs 40 -> J1 rel_diff=8.29e-09, S_mean rel_diff=4.21e-11 (S=682.8500)
+  alpha=1, nb=1e+06, eps=1.00: n=32 vs 40 -> J1 rel_diff=9.80e-16, S_mean rel_diff=2.75e-08 (S=2841.7225)
+  alpha=2, nb=1e+06, eps=1.00: n=32 vs 40 -> J1 rel_diff=4.87e-15, S_mean rel_diff=1.22e-08 (S=7719.1263)
+  alpha=1, nb=1e+06, eps=0.20: n=32 vs 40 -> J1 rel_diff=2.38e-10, S_mean rel_diff=4.92e-09 (S=3716.1116)
+  alpha=2, nb=1e+06, eps=0.20: n=32 vs 40 -> J1 rel_diff=1.85e-10, S_mean rel_diff=1.55e-09 (S=7573.3348)
+  alpha=1, nb=1e+06, eps=0.05: n=32 vs 40 -> J1 rel_diff=1.68e-10, S_mean rel_diff=1.12e-09 (S=4552.9936)
+  alpha=2, nb=1e+06, eps=0.05: n=32 vs 40 -> J1 rel_diff=1.01e-09, S_mean rel_diff=6.84e-10 (S=7475.4805)
+  alpha=1, nb=1e+08, eps=1.00: n=32 vs 40 -> J1 rel_diff=8.80e-15, S_mean rel_diff=2.99e-06 (S=11590.0895)
+  alpha=2, nb=1e+08, eps=1.00: n=32 vs 40 -> J1 rel_diff=8.66e-16, S_mean rel_diff=3.97e-07 (S=82480.6930)
+  alpha=1, nb=1e+08, eps=0.20: n=32 vs 40 -> J1 rel_diff=5.87e-11, S_mean rel_diff=4.00e-07 (S=16128.3259)
+  alpha=2, nb=1e+08, eps=0.20: n=32 vs 40 -> J1 rel_diff=5.05e-11, S_mean rel_diff=5.83e-08 (S=80594.8711)
+  alpha=1, nb=1e+08, eps=0.05: n=32 vs 40 -> J1 rel_diff=1.93e-10, S_mean rel_diff=2.86e-09 (S=21152.9344)
+  alpha=2, nb=1e+08, eps=0.05: n=32 vs 40 -> J1 rel_diff=2.71e-10, S_mean rel_diff=1.12e-08 (S=78955.6533)
+
+Wrote D:\cst_bdg_fluctuations_lambda\data\step2_flrw_quadrature_convergence.csv (72 rows) and D:\cst_bdg_fluctuations_lambda\data\step2_mecke_mpmath_audit.json in 25.4s
+ALL MECKE MPMATH & FLRW CONVERGENCE AUDITS PASSED.

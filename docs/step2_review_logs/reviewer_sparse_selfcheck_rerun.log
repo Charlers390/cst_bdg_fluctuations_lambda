@@ -1,0 +1,13 @@
+4D N=2000 dense vs sparse(mu=28): runner-scope max abs diff = 7.450580596923828e-09
+  all-field abs diffs: {'F_val': 1.318767317570746e-11, 'S_val': 1.318767317570746e-11, 'S1': 0.0, 'S2': 7.450580596923828e-09, 'S3': 0.0, 'S4': 7.275957614183426e-11, 'S6': 7.450580596923828e-08}
+  rel F_val 4.325531624942676e-15
+  rel S_val 6.072005672007041e-14
+  rel S1 0.0
+  rel S2 2.2428321050165205e-15
+  rel S3 0.0
+  rel S4 7.510278297051334e-15
+  rel S6 7.43635039680467e-15
+4D N=20000 mu28 vs mu36: count diff = 0  |F36-F28| = 0.0
+2D N=3000 dense vs sparse Top-3 (reviewer extra): runner-scope max abs diff = 0.0
+  all-field abs diffs: {'F_val': 0.0, 'S_val': 0.0, 'S1': 0.0, 'S2': 0.0, 'S3': 0.0, 'S4': 0.0, 'S6': 0.0}
+SPARSE_SELFCHECK_RERUN PASS

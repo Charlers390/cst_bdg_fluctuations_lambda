@@ -1,0 +1,47 @@
+# Step 2 数值验证结果与复现说明
+
+**状态（审稿门控后）**：本文件仅列未被审稿发现为求积不收敛的数值参考及有限样本观察。FLRW 多重求积未通过完整网格收敛/独立算法门槛，已从主结果表和主图排除；4D 非嵌套项及一致渐近正性仍未证明，因此项目整体为 No-Go，不能声称完整方差渐近分类通过。
+
+## 核心结果
+
+### Mecke 求积数值参考（\(\bar N=10^8,\epsilon=1\)）
+
+| 几何 | \(J^1\) | \(J^1/J^1_{\rm asymp}\) | \(p_{\rm eff}\) |
+|---|---:|---:|---:|
+| 2D Minkowski 菱形 | \(3.85950\times10^{10}\) | 1.00000 | 0.53109 |
+| 4D Minkowski 菱形 | \(3.68070\times10^{14}\) | 0.98886 | 0.75238 |
+| 4D 截断 Minkowski 光锥 | \(2.06723\times10^{14}\) | 0.98179 | 0.75386 |
+
+以上为有限阶数求积的数值参考，不是带尾项界的认证值。它们可用于与有限样本实现交叉核对，但不能单独证明渐近指数。另有针对 Minkowski 菱形的 Poisson `J1` 带余项推导（2D：`A λ log λ + B λ + O(log λ)`；4D：`A λ^(3/2) - 3S λ log λ + C λ + O(sqrt(λ)log λ)`），详见 `docs/j1_minkowski_diamond_asymptotics.md`。当前求积表值仍是有限阶数数值参考。FLRW 的原始阶数扫描保存在 `data/step2_flrw_quadrature_convergence.csv`，所有行均为 `DIAGNOSTIC_UNCERTIFIED`；在最大密度处均值类及部分 \(J^1\) 未达到预设容差，故不报告 FLRW 主结果。
+### 撒点及方差分解
+
+- 逐个撒点恒等式检查：\(F^2=S_1+S_2+S_3+2S_4+S_6\)，并由重复抽样计算 \(\mathrm{Var}(F)\)、\(r=(\mathrm{Var}(F)-J^1)/J^1\) 及 bootstrap 区间。
+- 2D 菱形局域撒点扩展至 \(\bar N=10^5\)；该最大点的 \(\hat J^1/J^1_{\rm Mecke}=0.99911\)，\(1+\hat r=1.0899\pm0.4799\)（12 次样本，单批探索性数据）。
+- 4D 菱形局域撒点扩展至 \(\bar N=1.28\times10^4\)；最大点 \(\hat J^1/J^1_{\rm Mecke}=1.00850\)，\(1+\hat r=0.4093\pm0.1930\)（10 次样本，单批探索性数据）。
+- 另有跨 \(\epsilon\in\{1,0.5,0.2,0.1,0.05\}\) 的 2D/4D 菱形与 4D Minkowski 光锥样本，逐尺度记录六类分解、bootstrap 误差和 \(J^1\) Mecke 对照。部分最大尺度的样本数偏小，因此不据此声称精确测出了 \(r\) 的渐近常数或幂次。
+
+在 Poisson 撒点、有限正体积且因果可比概率为正的区域中，现已证明有限任意 \(\bar N>0\)、\(\epsilon\in(0,1]\) 下 \(1+r=\mathrm{Var}(F)/J^1>0\)；证明与明确下界见 `docs/strict_positivity_poisson_theorem.md`。该下界对 \(\bar N\to\infty\) 退化，故不证明正的平台或一致正下界。尤其 Step 1 列明的 4D 非嵌套项 \(O(\epsilon^{5/2}\bar N^{3/2})\) 上界仍属开放问题。
+
+## 文件与复现入口
+
+- 严格正性（Poisson 有限参数）：`docs/strict_positivity_poisson_theorem.md`
+- 2D/4D Minkowski 菱形 `J1` 渐近：`docs/j1_minkowski_diamond_asymptotics.md`
+- 外层截断误差账本：`docs/step2_error_budget.md` 与 `data/step2_mecke_tail_bounds.csv`
+- 引擎：`src/sprinkling_engine.py`、`src/sprinkler.py`、`src/sparse_bdg.py`、`src/myz_estimators.py`、`src/mecke_integrator.py`
+- 实验：`scripts/run_exact_j1_scaling.py`、`scripts/run_myz_decomposition.py`、`scripts/run_large_n_sprinkling.py`
+- 图表：`scripts/generate_step2_figures.py`；FLRW 曲线因未收敛而排除；生成 `figures/fig_step2_exact_j1_scaling.{pdf,png}`、`figures/fig_step2_myz_decomposition.{pdf,png}`、`figures/fig_step2_large_n_scaling.{pdf,png}`（另存 `fig_large_n_scaling.{pdf,png}`）
+- 数据：`data/step2_exact_j1_scaling.csv`（625 行）、`data/step2_myz_decomposition.csv`（115 行）、`data/step2_myz_slope_fits.csv`（15 行）、`data/step2_large_n_scaling.csv`（12 行）、`data/step2_large_n_realizations.csv`（570 行）、`data/step2_large_n_manifest.json`、`data/step2_verification_summary.json`、`data/step2_large_n_scaling_legacy_unarchived.csv`（历史汇总，仅存档）
+- 测试：`tests/test_step2_estimators.py` 覆盖采样器、uint64 bitset 与 SGEMM 区间数一致性、2D/4D 稀疏分解对照、六类逐次撒点恒等式、概率归一化和 Mecke 求积。
+
+复现命令（项目根目录）：
+
+```bash
+python scripts/run_exact_j1_scaling.py
+python scripts/run_myz_decomposition.py
+python scripts/run_large_n_sprinkling.py
+python scripts/generate_step2_figures.py
+python -m unittest discover -s tests -v
+python -m pytest -v
+```
+
+本轮修改后执行 `python -m compileall -q src scripts tests` 及 `python -m pytest -q`：**25 passed**。这仅是软件回归结果，不等于解析核心、误差认证或统计/复现门槛通过。

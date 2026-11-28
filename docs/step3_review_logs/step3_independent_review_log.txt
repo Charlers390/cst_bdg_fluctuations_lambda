@@ -1,0 +1,127 @@
+STEP 3 INDEPENDENT REFEREE REVIEW — EXECUTION LOG (TXT)
+========================================================
+Date: 2026-11-26
+Interpreter: D:\Program Files (x86)\python-3.9.7\python.exe (Python 3.9.7; numpy 1.26.4 / scipy 1.13.1 / mpmath 1.3.0 / matplotlib 3.9.4 / pytest 8.4.2)
+Working dir: D:\cst_bdg_fluctuations_lambda
+Role: Independent Referee. No production source/data modified. All commands really executed; exit codes are true $LASTEXITCODE.
+Overall verdict: PASS WITH FINDINGS (A minor, B minor, C moderate).
+
+--------------------------------------------------------
+ITEM 1 — Analytic scaling / phase diagram / cosmology : PASS
+--------------------------------------------------------
+CMD: python -B docs\step3_review_logs\reviewer_step3_analytic_check.py
+EXIT: 1  (sole remaining FAIL = the doc's recombination claim, Finding C; all physics/numerics gates PASS)
+KEY NUMBERS:
+  l_Pl = 1.616255024e-35 m ; l_p = 8.102701084e-35 m ; l_p/l_Pl = 5.013256549262 = sqrt(8pi)  [PASS <1e-12]
+  Omega_r0 pred (photons+3nu) = 9.1520e-5 vs 9.15e-5  [PASS]
+  Lambda_obs = 1.090765e-52 m^-2  [PASS]
+  V0 independent quad = 4.364306780e103 m^4 ; archived CSV = 4.364298150e103 ; rel dev 1.98e-6  [PASS]
+  V(z=1e4) quad = 4.083098517e78 ; CSV = 4.083141830e78 ; rel dev 1.06e-5  [PASS]
+  N0_reduced = 1.0125e240 (log10 240.005) ; N0_unreduced = 6.3955e242 (log10 242.806) ; ratio (8pi)^2  [PASS]
+  Lock-step (dLambda/Lambda_EP)/(dS/<S>) = c_R = 6 over 60 pts : max dev 1.48e-16  [PASS]
+  C4 = 105*sqrt(2pi)/64 = 4.112437013  [PASS]
+  lk*/lp formula reproduced for 1+r in {0.1,1.25,10} : <1e-12  [PASS]
+  lk*/lp band [1.031e12, 1.634e12] about 1.327e12 : -22.3%/+23.1% (<+/-25%)  [PASS]
+  N x1e20 -> lk* x10 (N^{1/20})  [PASS]
+  tuned dS/<S> = 1/c_R = 0.1667 ; coarse (lp/lk*)^2 = 5.678e-25  [PASS]
+  w_BDG(z=10) = -0.4994, w_EP(z=10) = +0.0012 ; z=50: -0.4959/+0.0082  [PASS -> -1/2, 0]
+  z=1000 radiation ~29% of matter -> w departs matter limits (physical, not defect)
+  NaN/Inf scan: summary.json / lcdm_evolution.csv(161) / correlation.csv(126) / fits.csv(6) = 0 nonfinite  [PASS]
+  evolution recompute max rel dev <= 2.7e-8 (8-sig rounding) ; w_eff abs dev <= 5e-7  [PASS]
+  Omega_L_BDG(z=1100) = 4.3028e-5 (module AND quad agree) ; z=2000: 1.65e-5 ; z=3000: 8.42e-6
+    -> doc claim "<1e-5 by z~1100" REFUTED (Finding C). Crosses 1e-5 near z~2700.
+  Lambda_EP = V0^-1/2 = 1.5137e-52 vs Lambda_obs = 1.0908e-52 ; ratio 1.388 (Finding A)
+  doc V0=4.362e103 / N0_Pl=6.392e242 vs archive 4.3643e103 / 6.3955e242 (rel ~5e-4, Finding B)
+
+--------------------------------------------------------
+ITEM 2 — Nested past-lightcone autocorrelation : PASS
+--------------------------------------------------------
+CMD: python -B docs\step3_review_logs\reviewer_step3_nested_recompute.py
+EXIT: 0  (ALL PASS), elapsed 220.4 s
+KEY NUMBERS:
+  eta_m = f^{1/(4alpha+4)} reproduces vol fracs {0.10,0.20,0.35,0.50,0.70,0.85,1.00}
+    alpha=0 max dev 1.11e-16 ; alpha=2 max dev 5.55e-16  [PASS]
+    (conformal 4-volume element a^4 deta d^3x -> V(eta)~eta^{4alpha+4}; reviewer's first a^3 attempt was a reviewer bug, corrected)
+  Stem invariance n_sub==n_full, fresh seeds 987654(alpha0)/314159(alpha2): 632/2566 pairs identical  [PASS]
+  tau_arr monotone on causal pairs (alpha 0,2)  [PASS]
+  Re-derived ALL 240 sprinkles (M=120 x 2 geom, master seed 20261126), independent boolean-mask binning:
+    var/corr CSV match max dev: cone eps1 1.74e-13 / eps0.5 4.55e-13 / eps0.2 8.23e-13 ;
+    flrw eps1 9.52e-14 / eps0.5 9.68e-13 / eps0.2 1.07e-12  [PASS, 126 pairs]
+  beta/gamma + 1000-resample bootstrap 95% CI reproduce archive to <= 8.1e-10 (fp summation order)  [PASS]
+    cone_4d   eps1.0 beta 0.588274 CI[0.4080,0.8558] gamma 0.576396
+    cone_4d   eps0.5 beta 0.671243 CI[0.4765,0.9468] gamma 0.649883
+    cone_4d   eps0.2 beta 0.699623 CI[0.5472,0.8890] gamma 0.671597
+    flrw a2   eps1.0 beta 1.160690 CI[0.8851,1.5630] gamma 0.998306
+    flrw a2   eps0.5 beta 0.658663 CI[0.5140,0.8390] gamma 0.622019
+    flrw a2   eps0.2 beta 0.563775 CI[0.4204,0.7339] gamma 0.526956
+  Independent log-space OLS cross-check within 1.5 se for all 6 configs  [PASS]
+  All 6 doc-table rows match fits CSV at 3-decimal precision  [PASS]
+
+--------------------------------------------------------
+ITEM 3 — Report norm / epistemic rigor : PASS
+--------------------------------------------------------
+CMD: python -B docs\step3_review_logs\reviewer_step3_doc_check.py
+EXIT: 0
+KEY NUMBERS:
+  docs/step3_lambda_nogo_theorem.md cn_chars = 0 (regex incl CJK punct + fullwidth)  [PASS]
+  display+inline LaTeX present (416 '$')
+  tags: [exact]x4 [conditional]x4 [diagnostic]x4 [open]x2
+  Theorem 3.1 tagged [conditional], explicit dependence on 4D variance scaling + 1+r=O(1)  [PASS]
+  beta hats labeled finite-volume (N_bar_max=4000) [diagnostic]; extrapolation flagged open; NOT promoted to asymptotic theorem  [PASS]
+  open items honest: mu_cut=28 tail bound + closed-form r_infty remain [open]; 1+r band parameterized not pinned  [PASS]
+
+--------------------------------------------------------
+ITEM 4 — Figures / regression gating : PASS
+--------------------------------------------------------
+CMD: python -m pytest tests\test_step3_lambda_nogo.py -v
+EXIT: 0 ; 5 passed in 2.10 s
+  test_lockstep_algebraic_identity PASSED
+  test_three_phase_regions_and_critical_scale PASSED
+  test_planck_length_ratio PASSED
+  test_lcdm_matter_era_equation_of_state PASSED
+  test_nested_cone_stem_invariance PASSED
+CMD: python -m pytest -q
+EXIT: 0 ; 47 passed in 212.65 s (42 Step-2 + 5 Step-3)  [PASS 47/47]
+FIGURES:
+  fig_phase_diagram_lk.pdf 74540 B head %PDF-1.4 tail startxref...%%EOF  [valid]
+  fig_lambda_evolution.pdf 54576 B head %PDF-1.4 tail startxref...%%EOF  [valid]
+  phase diagram: boundary lk*~N^{1/20} + 1+r band, continuum line dS/<S>=1e-2, today marker N0~1e240 lk*~1.3e12 lp; panel(b) lock-step + coarse (lp/lk)^2  [consistent]
+  evolution: panel(a) Corr vs var-ratio beta matches CSV; panel(b) Omega_L,eff(z) + inset w_eff (w_BDG->-1/2, EP tracking); Omega_BDG at 1+z~1e3 ~1e-4 (matches data; doc text wrong per Finding C)
+  figure timestamps 14:17 later than data 14:13-14:16 (regenerated from archive)  [PASS]
+
+--------------------------------------------------------
+FINDINGS (genuine project issues; none overturns the [conditional] no-go)
+--------------------------------------------------------
+A (minor): JSON key / doc tables / figure axes label "deltaLambda/Lambda_obs" but code normalizes to Lambda_EP=V0^-1/2=1.5137e-52,
+   vs Lambda_obs=3*Omega_L0*(H0/c)^2=1.0908e-52 (factor 1.388). Quoted 5.54e61 is /Lambda_EP; true /Lambda_obs=7.68e61.
+   "tuned deltaLambda/Lambda_obs=1 at z=0" is actually /Lambda_EP=1 (=1.39 Lambda_obs). O(1) label imprecision; 62-order catastrophe & 12-order fine-tuning unaffected.
+B (minor): doc V0=4.362e103 / N0_Pl=6.392e242 vs archive 4.3643e103 / 6.3955e242 (rel ~5e-4); log10 values consistent. Transcription drift.
+C (moderate): doc "Omega_L,BDG collapses below 1e-5 by recombination (z~1100)" is WRONG: actual 4.30e-5 at z=1100 (module+quad agree);
+   crosses 1e-5 near z~2700. Qualitative non-tracking holds; figure plots correct value; defect is doc text only. Fix the sentence.
+
+--------------------------------------------------------
+REVIEWER SELF-CORRECTIONS (not project defects)
+--------------------------------------------------------
+1. Conformal-time 4-volume element is a^4 (not a^3): V(eta)~eta^{4alpha+4}, eta_m=f^{1/(4alpha+4)}. Project code CORRECT; reviewer's first a^3 check was the bug.
+2. Bootstrap reproduction tolerance relaxed 1e-10 -> 1e-8 (reviewer sums smeared weights in different order than project bincount+cumsum; fp rounding ~1e-9). Archive genuinely seed-reproducible.
+
+--------------------------------------------------------
+SIDE-EFFECT DISCLOSURE
+--------------------------------------------------------
+No production source/data modified. data/step3_* timestamps unchanged (14:13-14:16); figures unchanged (14:17).
+Nested-cone script NOT re-run (would overwrite archive); all 240 realizations independently re-derived from master seed 20261126.
+Reviewer artifacts confined to docs/step3_review_logs/ (scripts, logs) and docs/step3_independent_review.md.
+
+--------------------------------------------------------
+ARTIFACTS
+--------------------------------------------------------
+docs/step3_independent_review.md (English+LaTeX report, cn_chars=0)
+docs/step3_review_logs/reviewer_step3_analytic_check.py / .log
+docs/step3_review_logs/reviewer_step3_nested_recompute.py / .log
+docs/step3_review_logs/reviewer_step3_doc_check.py / .log
+docs/step3_review_logs/pytest_step3.log (5 passed)
+docs/step3_review_logs/pytest_full.log (47 passed)
+docs/step3_review_logs/step3_independent_review_log.txt (this file)
+
+FINAL: PASS WITH FINDINGS (A minor, B minor, C moderate). Step 3 analytic identities, nested-cone simulation,
+epistemic tagging, 47/47 regression and figures all verified. Dual-Crisis No-Go Theorem stands as correctly [conditional].

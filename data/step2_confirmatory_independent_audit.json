@@ -1,0 +1,47 @@
+{
+  "checks": {
+    "status_label": true,
+    "hashes_match": true,
+    "row_counts_match": true,
+    "algorithm_checks_pass": true,
+    "seed_uniqueness": true,
+    "seedsequence_rederived": true,
+    "three_batches_each_cell_100": true,
+    "aggregate_recalculation_matches": true,
+    "all_48_bc_a_replayed": true,
+    "precision_gate_failed_cells": 2,
+    "bca99_gate_failed_cells": 0,
+    "j1_interval_coverage_count": 33,
+    "j1_interval_coverage_total": 36,
+    "consistency_audit_pass": true,
+    "confirmatory_empirical_gate_pass": false
+  },
+  "counts": {
+    "raw": 3600,
+    "aggregate": 48,
+    "algorithm_checks": 36,
+    "primary_batch_cell_rows": 36,
+    "pooled_secondary_rows": 12
+  },
+  "mismatch_count": 0,
+  "mismatches": [],
+  "gate_failures": [
+    [
+      "batch_02",
+      "diamond_4d",
+      2000,
+      0.005203044912862387,
+      0.9397385877664368,
+      0
+    ],
+    [
+      "batch_03",
+      "diamond_2d",
+      1000,
+      0.009617643620696503,
+      0.8178950496091413,
+      0
+    ]
+  ],
+  "method": "Independent CSV parsing, first-principles sample moments, independently rederived SeedSequence seeds, independent replay of 10,000-resample bootstrap and BCa formulas; no import of the confirmatory runner or project estimator modules."
+}

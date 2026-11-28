@@ -1,0 +1,146 @@
+# Step 3: Smearing Scale $\ell_k$, Cosmological Phase Diagram, and a Dual-Crisis No-Go Theorem for Action-Sourced Everpresent $\Lambda$
+
+**Status**: Tasks 3.1 and 3.2 (Milestone M4 analytical & numerical core) are complete. All analytical scaling identities are tagged `[exact]` or `[conditional]` (explicitly stating the dependence on the 4D variance scaling $\mathrm{Var}(\tilde{S}_\epsilon^{(4)}) = (1 + r(\epsilon))\,J^1_\epsilon(\bar{N})$ with $1 + r(\epsilon) = O(1)$), and all flat $\Lambda$CDM past-lightcone integrations and nested-cone Monte Carlo correlation fits are tagged `[diagnostic]`.
+
+---
+
+## 1. Normalization Dictionary and Cosmological Benchmarks `[exact]`
+
+Following Step 1 (`src/analytic_kernels.py`), let $\rho = \ell^{-4}$ denote the fundamental spacetime discreteness density, $\ell_p = \sqrt{8\pi \hbar G / c^3} = 8.102701 \times 10^{-35}\,\mathrm{m}$ the reduced Planck length ($\ell_{\mathrm{Pl}} = \sqrt{\hbar G / c^3} = 1.616255 \times 10^{-35}\,\mathrm{m}$, so $\ell_p / \ell_{\mathrm{Pl}} = \sqrt{8\pi}$), and $\epsilon = (\ell / \ell_k)^4 \in (0, 1]$ the non-local smearing parameter. For a 4D causal region $\mathcal{M}$ of spacetime volume $V$ and mean cardinality $\bar{N} = \rho V$:
+
+$$
+S_{\mathrm{EH},\epsilon}^{(4)} = \frac{\ell^2}{\ell_p^2}\,\tilde{S}_\epsilon^{(4)}, \qquad \tilde{S}_\epsilon^{(4)} = a_N(\epsilon)\,N + \sum_{y \prec x} f_\epsilon^{(4)}(n(y,x)),
+$$
+
+with $\langle S_{\mathrm{EH},\epsilon}^{(4)} \rangle \to \frac{1}{2\ell_p^2} \int_{\mathcal{M}} R\,\mathrm{d}^4x + S_{\mathrm{bdry}} = \frac{1}{16\pi G}\int_{\mathcal{M}} R\,\mathrm{d}^4x + S_{\mathrm{bdry}}$.
+
+Using Planck 2018 flat $\Lambda$CDM parameters ($H_0 = 67.4\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$, $\Omega_{m,0} = 0.315$, $\Omega_{r,0} = 9.15 \times 10^{-5}$, $\Omega_{\Lambda,0} = 1 - \Omega_{m,0} - \Omega_{r,0} = 0.6849085$, $\Lambda_{\mathrm{obs}} = 3\Omega_{\Lambda,0}(H_0/c)^2 = 1.0908 \times 10^{-52}\,\mathrm{m}^{-2}$), numerical integration of the exact flat $\Lambda$CDM past-lightcone 4-volume (`src/lambda_phase_diagram.py`, `data/step3_lcdm_evolution.csv`) gives at today's epoch ($z = 0$) `[diagnostic]`:
+
+| Quantity | Value |
+|---|---:|
+| Today's past-lightcone 4-volume $V_0$ | $4.3643 \times 10^{103}\,\mathrm{m}^4$ |
+| Everpresent-$\Lambda$ benchmark $\Lambda_{\mathrm{EP}} \equiv V_0^{-1/2}$ | $1.5137 \times 10^{-52}\,\mathrm{m}^{-2}$ ($= 1.3877\,\Lambda_{\mathrm{obs}}$) |
+| Mean causal set size $\bar{N}_0 = V_0 / \ell_p^4$ (reduced $\ell_p$) | $1.0125 \times 10^{240}$ ($\log_{10}\bar{N}_0 = 240.005$) |
+| Mean causal set size $\bar{N}_{0,\mathrm{Pl}} = V_0 / \ell_{\mathrm{Pl}}^4$ (unreduced $\ell_{\mathrm{Pl}}$) | $6.3955 \times 10^{242}$ ($\log_{10}\bar{N}_{0,\mathrm{Pl}} = 242.806$) |
+
+---
+
+## 2. Exact Lock-Step Scaling and the Dual-Crisis No-Go Theorem `[conditional]`
+
+### Hypothesis (4D Variance Scaling)
+From Step 1 (exact $J^1_\epsilon$ boost-range asymptotics and the 4D non-nested threshold proof) and Step 2 (Mecke quadrature up to $\bar{N} = 10^8$ across 4D Minkowski diamonds, Minkowski past cones, and FLRW radiation/matter past cones, plus sparse MC up to $\bar{N} = 10^5$), write
+
+$$
+\mathrm{Var}(\tilde{S}_\epsilon^{(4)}) = (1 + r(\epsilon))\,J^1_\epsilon(\bar{N}), \qquad J^1_\epsilon(\bar{N}) \simeq g_{\mathrm{geom}}\,\Phi_4(\epsilon)\,\bar{N}^{3/2},
+$$
+
+where $g_{\mathrm{geom}} = G_4 / V^{3/2}$ ($0.8186614$ for the 4D truncated past cone; $1.4472025$ for the 4D diamond) and $\Phi_4(\epsilon)$ is the exact closed-form 4D same-pair variance function (`src/analytic_kernels.py`), satisfying $\Phi_4(1) = 744.4306$ and, in the strong-smearing limit $\epsilon \to 0$,
+
+$$
+\Phi_4(\epsilon) = C_4\,\epsilon^{5/2} + O(\epsilon^{7/2}), \qquad C_4 = \frac{105\sqrt{2\pi}}{64} = 4.112437013\ldots
+$$
+
+Because Step 2 finite-sample ensembles do not pin down the exact asymptotic constant $1 + r_\infty(\epsilon)$ to high precision, we parameterize $1 + r(\epsilon)$ across a conservative two-decade band $1 + r \in [0.1, 10.0]$ centered on the illustrative reference $1 + r = 1.25$.
+
+### Derivation of the Lock-Step Identity `[exact]`
+Set $\ell = \ell_p$ and define the dimensionless fluctuation prefactor
+
+$$
+\mathcal{A}_S(\epsilon) \equiv \sqrt{(1 + r(\epsilon))\,g_{\mathrm{geom}}\,\Phi_4(\epsilon)} \;\xrightarrow{\;\epsilon \ll 1\;}\; \sqrt{(1 + r)\,g_{\mathrm{geom}}\,C_4}\left(\frac{\ell_p}{\ell_k}\right)^5.
+$$
+
+1. **Relative action fluctuation (continuum-limit criterion)**: On a Hubble-scale causal volume with curvature $R \sim c_R V^{-1/2}$ ($c_R \sim 6$ for $R \sim 6 H^2$), the mean Einstein–Hilbert action scales as $\langle \tilde{S}_\epsilon^{(4)} \rangle \simeq \frac{c_R}{2}\,\bar{N}^{1/2}$. Therefore,
+   $$
+   \frac{\Delta S}{\langle S \rangle} = \frac{2}{c_R}\,\mathcal{A}_S(\epsilon)\,\bar{N}^{1/4} \;\propto\; \left(\frac{\ell_p}{\ell_k}\right)^5 \bar{N}^{1/4}.
+   $$
+2. **Action-sourced cosmological constant fluctuation**: Equating a sample-to-sample action fluctuation $\Delta S_{\mathrm{EH}}$ to an effective cosmological constant shift via $\delta S_{\mathrm{EH}} = \frac{1}{16\pi G}\,\delta\Lambda\,V = \frac{\delta\Lambda\,V}{2\ell_p^2}$ yields
+   $$
+   \delta\Lambda(\bar{N}, \ell_k) = \frac{2\ell_p^2}{V}\,\Delta\tilde{S}_\epsilon^{(4)} = 2\,\mathcal{A}_S(\epsilon)\,\ell_p^{-2}\,\bar{N}^{-1/4}.
+   $$
+   Comparing against the standard Everpresent-$\Lambda$ benchmark $\Lambda_{\mathrm{EP}} \equiv \ell_p^{-2}\,\bar{N}^{-1/2} = V^{-1/2} \sim H^2 \sim \Lambda_{\mathrm{obs}}$ gives
+   $$
+   \frac{\delta\Lambda}{\Lambda_{\mathrm{EP}}} = 2\,\mathcal{A}_S(\epsilon)\,\bar{N}^{1/4} \;\propto\; \left(\frac{\ell_p}{\ell_k}\right)^5 \bar{N}^{1/4}.
+   $$
+3. **Exact Lock-Step Identity**: Taking the ratio of the two dimensionless diagnostics eliminates **both** $\bar{N}$ and $\ell_k$ identically:
+   $$
+   \frac{\delta\Lambda / \Lambda_{\mathrm{EP}}}{\Delta S / \langle S \rangle} = c_R \sim O(1).
+   $$
+
+### Theorem 3.1 (Dual-Crisis No-Go Theorem for Action-Sourced Everpresent $\Lambda$) `[conditional]`
+*Under the 4D BDG variance scaling $\mathrm{Var}(\tilde{S}_\epsilon^{(4)}) = (1 + r(\epsilon))\,g_{\mathrm{geom}}\,\Phi_4(\epsilon)\,\bar{N}^{3/2}$ with $1 + r(\epsilon) \in [c_{\min}, c_{\max}] \subset (0, \infty)$, no choice of the non-local smearing scale $\ell_k \ge \ell_p$ in the $(\bar{N}, \ell_k)$ phase plane can simultaneously achieve (i) a classical continuum limit of the BDG action ($\Delta S / \langle S \rangle \ll 1$) and (ii) a natural, non-fine-tuned Everpresent $\Lambda$ ($\delta\Lambda \sim \Lambda_{\mathrm{obs}} \sim V^{-1/2}$).*
+
+Specifically, the $(\bar{N}, \ell_k)$ plane partitions into three mutually exclusive regimes (plotted in `figures/fig_phase_diagram_lk.pdf`, normalized against the Everpresent-$\Lambda$ benchmark $\Lambda_{\mathrm{EP}} \equiv V_0^{-1/2} = 1.3877\,\Lambda_{\mathrm{obs}}$):
+
+| Regime | Parameter Condition | $\Delta S / \langle S \rangle$ | $\delta\Lambda / \Lambda_{\mathrm{EP}}$ at $\bar{N}_0 \approx 10^{240}$ | Physical Outcome |
+|---|---|---|---|---|
+| **Region I** (Local / weak smearing) | $\ell_k \ll \ell_p \bar{N}^{1/20}$ | $\gg 1$ ($\sim 10^{61}$ at $\ell_k=\ell_p$) | $5.54 \times 10^{61}$ ($10^{61.74}$; $\delta\Lambda/\Lambda_{\mathrm{obs}} = 7.68\times 10^{61}$) | No continuum limit **and** $62$-order cosmological catastrophe |
+| **Region II** (Macroscopic continuum limit) | $\ell_k \gg \ell_p \bar{N}^{1/20}$ | $\ll 1 \to 0$ | $\ll 1 \to 0$ | Classical GR limit recovered, but Everpresent $\Lambda$ is **killed** |
+| **Region III** (Fine-tuned boundary line) | $\ell_k = \ell_k^*(\bar{N}) \propto \ell_p \bar{N}^{1/20}$ | $1/c_R \approx 0.167$ ($O(1)$) | $1.0$ ($\delta\Lambda/\Lambda_{\mathrm{obs}} = 1.39$ at $z=0$) | Fails continuum limit ($\Delta S/\langle S\rangle \not\ll 1$), requires 12-order fine-tuning, and fails cosmic evolution ($w_{\mathrm{eff}} \approx -1/2$) |
+
+At today's past-lightcone volume $\bar{N}_0 = 1.0125 \times 10^{240}$, the fine-tuned boundary scale (matching $\delta\Lambda = \Lambda_{\mathrm{EP}}$; matching $\delta\Lambda = \Lambda_{\mathrm{obs}}$ shifts $\ell_k^*$ upward by only $(1.3877)^{1/5} = 1.068$) is
+$$
+\ell_k^* / \ell_p = 1.327 \times 10^{12} \quad \big([1.031 \times 10^{12},\; 1.634 \times 10^{12}] \text{ for } 1 + r \in [0.1, 10]\big), \qquad \ell_k^* = 1.075 \times 10^{-22}\,\mathrm{m}.
+$$
+Notice that varying $1 + r$ over two full orders of magnitude shifts $\ell_k^*$ by less than $\pm 25\%$ because of the $1/5$-power exponent ($\ell_k^* \propto (1+r)^{1/10}$).
+
+### Coarse-Grained Single-Point Rescaling Check `[exact]`
+If one attempts to bypass action fluctuations by reverting to a Poisson element-count ansatz at the smearing scale $\ell_k$ (coarse-grained cells of volume $\ell_k^4$, giving $N_{\mathrm{eff}} = V / \ell_k^4 = \epsilon \bar{N}$), a Poisson fluctuation $\delta N_{\mathrm{eff}} \sim \sqrt{N_{\mathrm{eff}}}$ yields
+$$
+\frac{\delta\Lambda_{\mathrm{coarse}}}{\Lambda_{\mathrm{EP}}} = \frac{\sqrt{N_{\mathrm{eff}}}}{\sqrt{\bar{N}}} = \epsilon^{1/2} = \left(\frac{\ell_p}{\ell_k}\right)^2.
+$$
+At the boundary scale $\ell_k^* \approx 1.33 \times 10^{12}\ell_p$, this suppresses $\delta\Lambda_{\mathrm{coarse}} / \Lambda_{\mathrm{EP}}$ to $5.68 \times 10^{-25}$ ($\delta\Lambda_{\mathrm{coarse}}/\Lambda_{\mathrm{obs}} = 7.88 \times 10^{-25}$), destroying the naturalness of $\Omega_\Lambda \sim O(1)$ in the standard Everpresent-$\Lambda$ mechanism as well.
+
+---
+
+## 3. Nested Past-Lightcone Temporal Autocorrelation and Cosmological Evolution `[diagnostic]`
+
+### 3.1 Nested Past-Lightcone Memory ($M = 120$, $\bar{N}_{\max} = 4,000$)
+Using `scripts/run_nested_cones_correlation.py`, we sprinkled $M = 120$ independent causal sets into 4D Minkowski ($\alpha = 0$) and FLRW matter-dominated ($\alpha = 2$) past lightcones $J^-(L=1, \mathbf{0})$ and evaluated $\tilde{S}_\epsilon(\eta_m)$ on 7 nested past sub-cones $J^-(\eta_m, \mathbf{0})$ spanning equal volume fractions $V_m / V_{\max} \in \{0.10, 0.20, 0.35, 0.50, 0.70, 0.85, 1.00\}$ (exploiting exact stem invariance $n_{\mathrm{sub}}(y,x) \equiv n_{\mathrm{full}}(y,x)$, unit-tested in `tests/test_step3_lambda_nogo.py`).
+
+Fitting $\mathrm{Corr}(\tilde{S}_\epsilon(t_i), \tilde{S}_\epsilon(t_j)) = (\mathrm{Var}\,\tilde{S}_\epsilon(t_i) / \mathrm{Var}\,\tilde{S}_\epsilon(t_j))^{\beta/2}$ and $(V_i / V_j)^{\gamma_V}$ across all $\binom{7}{2} = 21$ pairs $(i < j)$ with 1,000-resample bootstrap 95% CIs (`data/step3_nested_cones_fits.csv`, plotted in `figures/fig_lambda_evolution.pdf` panel a):
+
+| Geometry | $\epsilon$ | $\hat{\beta}$ | $95\%$ Bootstrap CI | $\hat{\gamma}_V$ |
+|---|---:|---:|---|---:|
+| 4D Minkowski Cone ($\alpha = 0$) | $1.0$ | $0.588 \pm 0.116$ | $[0.408,\; 0.856]$ | $0.576$ |
+| 4D Minkowski Cone ($\alpha = 0$) | $0.5$ | $0.671 \pm 0.120$ | $[0.476,\; 0.947]$ | $0.650$ |
+| 4D Minkowski Cone ($\alpha = 0$) | $0.2$ | $0.700 \pm 0.091$ | $[0.547,\; 0.889]$ | $0.672$ |
+| 4D FLRW Matter Cone ($\alpha = 2$) | $1.0$ | $1.161 \pm 0.168$ | $[0.885,\; 1.563]$ | $0.998$ |
+| 4D FLRW Matter Cone ($\alpha = 2$) | $0.5$ | $0.659 \pm 0.087$ | $[0.514,\; 0.839]$ | $0.622$ |
+| 4D FLRW Matter Cone ($\alpha = 2$) | $0.2$ | $0.564 \pm 0.082$ | $[0.420,\; 0.734]$ | $0.527$ |
+
+Key observations:
+- In 4D FLRW matter-dominated cones ($\alpha = 2$), reducing $\epsilon$ from $1.0$ to $0.2$ lowers $\hat{\beta}$ from $1.161$ to $0.564$, demonstrating **stronger cross-epoch memory** (slower decorrelation) under non-local smearing as smeared intervals couple points across nested lightcone shells.
+- In 4D Minkowski cones ($\alpha = 0$), $\hat{\beta} \in [0.59, 0.70]$ lies below the independent-increment benchmark $\beta = 1$ at all tested $\epsilon$, reflecting long-range boost-shell correlations.
+
+### 3.2 Redshift Evolution and Effective Equation of State ($z \in [0, 10^4]$)
+Even if $\ell_k$ is fine-tuned to $\ell_k^* \approx 1.33 \times 10^{12}\ell_p$ so that $|\delta\Lambda_{\mathrm{BDG}}(z=0)| = \Lambda_{\mathrm{obs}}$, the cosmic history fails to track $H^2(z)$ (`data/step3_lcdm_evolution.csv`, `figures/fig_lambda_evolution.pdf` panel b):
+- **Standard Everpresent $\Lambda$ ($\delta\Lambda_{\mathrm{EP}} \propto V(z)^{-1/2} \propto H(z)^2$)**: maintains $\Omega_{\Lambda,\mathrm{EP}}(z) \sim O(1)$ throughout matter domination, with matter-era effective equation of state $w_{\mathrm{eff,EP}}(z=10) = -0.0048 \approx 0$ (tracking).
+- **Action-sourced BDG fluctuation ($\delta\Lambda_{\mathrm{BDG}} \propto V(z)^{-1/4} \propto H(z)$)**: decays relative to $H^2(z)$ as $\Omega_{\Lambda,\mathrm{BDG}}(z) \propto H(z)^{-1} \propto (1+z)^{-3/2}$ during matter domination, with effective equation of state
+  $$
+  w_{\mathrm{eff,BDG}}(z = 10) = -0.5024 \approx -\frac{1}{2},
+  $$
+  and $\Omega_{\Lambda,\mathrm{BDG}}$ drops to $4.30 \times 10^{-5}$ by recombination ($z \approx 1100$), crossing below $10^{-5}$ near $z \approx 2700$ ($8.42 \times 10^{-6}$ at $z = 3000$). Consequently, the fine-tuned boundary line (Region III) does not recover Everpresent $\Lambda$ even as a phenomenological scaling law.
+
+---
+
+## 4. Remaining Open Items and Epistemic Boundaries `[open]`
+
+1. Theorem 3.1 is `[conditional]` on the asymptotic positivity and $O(1)$ boundedness of $1 + r(\epsilon)$ in the continuum limit $\bar{N} \to \infty$ (proved in Step 1 for $L \ge L_*$ in the 4D diamond and verified numerically up to $\bar{N} = 10^5$ in Step 2, while the formal `mu_cut = 28` covariance tail bound and a closed-form evaluation of $r_\infty(\epsilon)$ remain `[open]`).
+2. The nested-cone memory exponents $\hat{\beta}(\epsilon)$ are finite-volume (`N_bar_max = 4,000`) `[diagnostic]` measurements; extrapolating $\hat{\beta}(\epsilon)$ to $\bar{N} \to \infty$ requires larger-volume sparse nested-cone runs.
+
+---
+
+## 5. Files and Reproduction Commands
+
+- **Core module**: `src/lambda_phase_diagram.py`
+- **Computation script**: `scripts/run_nested_cones_correlation.py`
+- **Figure generator**: `scripts/generate_step3_figures.py`
+- **Unit tests**: `tests/test_step3_lambda_nogo.py` (5 unit tests)
+- **Data**: `data/step3_lambda_nogo_summary.json`, `data/step3_lcdm_evolution.csv`, `data/step3_nested_cones_correlation.csv`, `data/step3_nested_cones_fits.csv`
+- **Figures**: `figures/fig_phase_diagram_lk.{pdf,png}`, `figures/fig_lambda_evolution.{pdf,png}`
+
+```powershell
+& 'D:\Program Files (x86)\python-3.9.7\python.exe' -u -B scripts\run_nested_cones_correlation.py
+& 'D:\Program Files (x86)\python-3.9.7\python.exe' -B scripts\generate_step3_figures.py
+& 'D:\Program Files (x86)\python-3.9.7\python.exe' -m pytest tests\test_step3_lambda_nogo.py -v
+```

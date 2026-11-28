@@ -1,0 +1,79 @@
+{
+  "run_id": "seed_batch_0_rebuilt",
+  "timestamp_utc": "2026-10-27T13:52:40Z",
+  "status": "EXPLORATORY_ONLY_NOT_PREREGISTERED; M below recommended >=100 per cell; one batch only",
+  "base_seed": 9876543,
+  "schedule_2d": [
+    [
+      1000,
+      120
+    ],
+    [
+      2500,
+      84
+    ],
+    [
+      5000,
+      60
+    ],
+    [
+      10000,
+      36
+    ],
+    [
+      25000,
+      24
+    ],
+    [
+      50000,
+      12
+    ],
+    [
+      100000,
+      12
+    ]
+  ],
+  "schedule_4d": [
+    [
+      1000,
+      96
+    ],
+    [
+      2000,
+      64
+    ],
+    [
+      4000,
+      36
+    ],
+    [
+      8000,
+      16
+    ],
+    [
+      12800,
+      10
+    ]
+  ],
+  "seed_schemes": {
+    "2d": "base + int(n_bar)*13 + realization_index*997 + 2",
+    "4d": "base + int(n_bar)*29 + realization_index*997 + 4",
+    "bootstrap_2d": "base + int(n_bar)",
+    "bootstrap_4d": "base + int(n_bar) + 4"
+  },
+  "algorithms": {
+    "diamond_2d": "null_band_top3_exact; eps=1",
+    "diamond_4d": "dense SGEMM count_intervals_sgemm(max_n=3), exact for eps=1; used for every realization, no branch switching"
+  },
+  "sample_archive": "data/step2_large_n_realizations.csv",
+  "sample_archive_rows": 570,
+  "python": "3.9.7 (tags/v3.9.7:1016ef3, Aug 30 2021, 20:19:38) [MSC v.1929 64 bit (AMD64)]",
+  "numpy": "1.26.4",
+  "scipy": "1.13.1",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "cpu_count": 16,
+  "script_sha256": "34a3bd583f8090616dcbf25472846cb148f3b619ef24951b0dbd36a45eb5b30a",
+  "aggregate_sha256": "669e896a48973de4b475dbd4b701e247b4304193df8b0facf94439cd3d3f94fe",
+  "raw_sha256": "15665787830ffb19cbedd9c0b39aabbd0615376dc2a485d186d25f347b55385a",
+  "elapsed_s": 309.525324344635
+}

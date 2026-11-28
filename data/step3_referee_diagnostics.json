@@ -1,0 +1,299 @@
+{
+  "cR_epoch_evolution": {
+    "epochs": [
+      {
+        "label": "Today (Lambda-dominated)",
+        "z": 0.0,
+        "log10_N_bar": 240.0053951416288,
+        "R_over_H2": 9.163902,
+        "c_R_exact": 20.056210530017523,
+        "c_R_apex": 3.2137710857411808,
+        "rel_action_fluct_at_EP_boundary": 0.04985986752100205,
+        "rel_action_fluct_apex_at_EP_boundary": 0.31116093004781437,
+        "lk_star_over_lp": 1193249284955.696
+      },
+      {
+        "label": "Transition (z=0.5)",
+        "z": 0.49978614859635695,
+        "log10_N_bar": 239.2155145842739,
+        "R_over_H2": 6.5255378749381645,
+        "c_R_exact": 18.89692605229185,
+        "c_R_apex": 1.6112478724797297,
+        "rel_action_fluct_at_EP_boundary": 0.052918659745653095,
+        "rel_action_fluct_apex_at_EP_boundary": 0.620636971554841,
+        "lk_star_over_lp": 1089524887111.2949
+      },
+      {
+        "label": "Matter-dominated (z=2)",
+        "z": 2.0020153074769955,
+        "log10_N_bar": 237.5567578267886,
+        "R_over_H2": 3.6665459617752525,
+        "c_R_exact": 18.179798190030425,
+        "c_R_apex": 0.7068778274833393,
+        "rel_action_fluct_at_EP_boundary": 0.05500611115410443,
+        "rel_action_fluct_apex_at_EP_boundary": 1.4146716180931131,
+        "lk_star_over_lp": 900117731619.7152
+      },
+      {
+        "label": "Cosmic Dawn (z=10)",
+        "z": 10.002893729531664,
+        "log10_N_bar": 234.19412732565846,
+        "R_over_H2": 3.005077988400418,
+        "c_R_exact": 17.733369480260826,
+        "c_R_apex": 0.5521785670639476,
+        "rel_action_fluct_at_EP_boundary": 0.056390862498698235,
+        "rel_action_fluct_apex_at_EP_boundary": 1.8110083578890346,
+        "lk_star_over_lp": 611178111223.5807
+      },
+      {
+        "label": "CMB Recombination (z=1100)",
+        "z": 1100.1343440643375,
+        "log10_N_bar": 221.83583360562875,
+        "R_over_H2": 2.272979879145819,
+        "c_R_exact": 7.415530785153496,
+        "c_R_apex": 0.36400426427660165,
+        "rel_action_fluct_at_EP_boundary": 0.13485211362106167,
+        "rel_action_fluct_apex_at_EP_boundary": 2.7472205634385487,
+        "lk_star_over_lp": 147317081342.21872
+      },
+      {
+        "label": "Matter-Radiation Equality (z~3400)",
+        "z": 3397.2491044380004,
+        "log10_N_bar": 218.45041975197586,
+        "R_over_H2": 1.509729866460853,
+        "c_R_exact": 3.6843411280729526,
+        "c_R_apex": 0.21709221515035967,
+        "rel_action_fluct_at_EP_boundary": 0.27141894988508763,
+        "rel_action_fluct_apex_at_EP_boundary": 4.606337446542671,
+        "lk_star_over_lp": 99765966292.24774
+      },
+      {
+        "label": "Radiation-dominated (z=10^4)",
+        "z": 10014.364968184274,
+        "log10_N_bar": 214.97173140655508,
+        "R_over_H2": 0.7674155241259196,
+        "c_R_exact": 1.5391300993580848,
+        "c_R_apex": 0.10128258655620495,
+        "rel_action_fluct_at_EP_boundary": 0.6497176557180343,
+        "rel_action_fluct_apex_at_EP_boundary": 9.873365540927097,
+        "lk_star_over_lp": 66841778365.1769
+      },
+      {
+        "label": "BBN (z=10^9, analytic rad-dom)",
+        "z": 1000000000.0,
+        "log10_N_bar": 175.16761452207518,
+        "R_over_H2": 1.0327868842131145e-05,
+        "c_R_exact": 1.7684958241096296e-05,
+        "c_R_apex": 1.2632113029354498e-06,
+        "rel_action_fluct_at_EP_boundary": 56545.22823108514,
+        "rel_action_fluct_apex_at_EP_boundary": 791633.1952351918,
+        "lk_star_over_lp": 683663118.6869249
+      }
+    ],
+    "c_R_int_today": 20.056210530017523,
+    "c_R_apex_today": 3.2137710857411808,
+    "c_R_int_cmb": 7.415530785153496,
+    "c_R_int_z1e4": 1.5391300993580848
+  },
+  "cosmological_sensitivity": {
+    "cases": [
+      {
+        "H0_km_s_Mpc": 67.4,
+        "Omega_m0": 0.315,
+        "Omega_r0": 9.15e-05,
+        "Omega_L0": 0.6849085,
+        "z_max": 100000000.0,
+        "V0_m4": 4.36430192794072e+103,
+        "log10_N_bar_0": 240.00539551726175,
+        "N_bar_0": 1.0125011315881814e+240,
+        "Lambda_obs_m2": 1.0907647826760348e-52,
+        "Lambda_EP_m2": 1.5137097420452e-52,
+        "Lambda_EP_over_Lambda_obs": 1.3877508387569413,
+        "lk_star_over_lp": 1193249336559.3616,
+        "lk_star_m": 9.668542692806804e-23,
+        "log10_dLambda_local_over_obs": 61.654829990095585,
+        "case": "Planck 2018 baseline"
+      },
+      {
+        "H0_km_s_Mpc": 66.9,
+        "Omega_m0": 0.315,
+        "Omega_r0": 9.15e-05,
+        "Omega_L0": 0.6849085,
+        "z_max": 100000000.0,
+        "V0_m4": 4.496244329065292e+103,
+        "log10_N_bar_0": 240.01833063233173,
+        "N_bar_0": 1.0431112572506205e+240,
+        "Lambda_obs_m2": 1.0746413565745689e-52,
+        "Lambda_EP_m2": 1.4913344439492539e-52,
+        "Lambda_EP_over_Lambda_obs": 1.3877508387569402,
+        "lk_star_over_lp": 1195027659410.5498,
+        "lk_star_m": 9.682951911300807e-23,
+        "log10_dLambda_local_over_obs": 61.65806376886308,
+        "case": "Planck 2018 H0 - 1sigma (66.9)"
+      },
+      {
+        "H0_km_s_Mpc": 67.9,
+        "Omega_m0": 0.315,
+        "Omega_r0": 9.15e-05,
+        "Omega_L0": 0.6849085,
+        "z_max": 100000000.0,
+        "V0_m4": 4.237164031858721e+103,
+        "log10_N_bar_0": 239.992556006281,
+        "N_bar_0": 9.83005632473732e+239,
+        "Lambda_obs_m2": 1.1070082640723742e-52,
+        "Lambda_EP_m2": 1.536251646977301e-52,
+        "Lambda_EP_over_Lambda_obs": 1.3877508387569395,
+        "lk_star_over_lp": 1191486774450.935,
+        "lk_star_m": 9.654261178900262e-23,
+        "log10_dLambda_local_over_obs": 61.6516201123504,
+        "case": "Planck 2018 H0 + 1sigma (67.9)"
+      },
+      {
+        "H0_km_s_Mpc": 67.4,
+        "Omega_m0": 0.308,
+        "Omega_r0": 9.15e-05,
+        "Omega_L0": 0.6919084999999999,
+        "z_max": 100000000.0,
+        "V0_m4": 4.463252172569459e+103,
+        "log10_N_bar_0": 240.01513215432055,
+        "N_bar_0": 1.0354572048186141e+240,
+        "Lambda_obs_m2": 1.1019127732159862e-52,
+        "Lambda_EP_m2": 1.496836233520498e-52,
+        "Lambda_EP_over_Lambda_obs": 1.3583981145366963,
+        "lk_star_over_lp": 1194587685362.549,
+        "lk_star_m": 9.679386933105144e-23,
+        "log10_dLambda_local_over_obs": 61.64797972096602,
+        "case": "Planck 2018 Om - 1sigma (0.308)"
+      },
+      {
+        "H0_km_s_Mpc": 67.4,
+        "Omega_m0": 0.322,
+        "Omega_r0": 9.15e-05,
+        "Omega_L0": 0.6779084999999999,
+        "z_max": 100000000.0,
+        "V0_m4": 4.269232944340361e+103,
+        "log10_N_bar_0": 239.9958305813456,
+        "N_bar_0": 9.904454958728677e+239,
+        "Lambda_obs_m2": 1.0796167921360833e-52,
+        "Lambda_EP_m2": 1.5304708912469908e-52,
+        "Lambda_EP_over_Lambda_obs": 1.4176056748977264,
+        "lk_star_over_lp": 1191936048916.679,
+        "lk_star_m": 9.657901515600852e-23,
+        "log10_dLambda_local_over_obs": 61.66168270072022,
+        "case": "Planck 2018 Om + 1sigma (0.322)"
+      },
+      {
+        "H0_km_s_Mpc": 73.04,
+        "Omega_m0": 0.3,
+        "Omega_r0": 9.15e-05,
+        "Omega_L0": 0.6999084999999999,
+        "z_max": 100000000.0,
+        "V0_m4": 3.3219626054508345e+103,
+        "log10_N_bar_0": 239.88687546865563,
+        "N_bar_0": 7.706824487964892e+239,
+        "Lambda_obs_m2": 1.3090057530909331e-52,
+        "Lambda_EP_m2": 1.735012588950601e-52,
+        "Lambda_EP_over_Lambda_obs": 1.3254430584844605,
+        "lk_star_over_lp": 1177077882046.4177,
+        "lk_star_m": 9.537510230795121e-23,
+        "log10_dLambda_local_over_obs": 61.60524955447346,
+        "case": "SH0ES Hubble tension (H0=73.04, Om=0.30)"
+      },
+      {
+        "H0_km_s_Mpc": 67.4,
+        "Omega_m0": 0.315,
+        "Omega_r0": 9.15e-05,
+        "Omega_L0": 0.6849085,
+        "z_max": 10000.0,
+        "V0_m4": 4.364305567246312e+103,
+        "log10_N_bar_0": 240.00539587941122,
+        "N_bar_0": 1.0125019758929732e+240,
+        "Lambda_obs_m2": 1.0907647826760348e-52,
+        "Lambda_EP_m2": 1.5137091109191947e-52,
+        "Lambda_EP_over_Lambda_obs": 1.3877502601482299,
+        "lk_star_over_lp": 1193249386310.7002,
+        "lk_star_m": 9.66854309592703e-23,
+        "log10_dLambda_local_over_obs": 61.654829899558216,
+        "case": "UV cutoff z_max = 10^4"
+      },
+      {
+        "H0_km_s_Mpc": 67.4,
+        "Omega_m0": 0.315,
+        "Omega_r0": 9.15e-05,
+        "Omega_L0": 0.6849085,
+        "z_max": 1000000000000000.0,
+        "V0_m4": 4.364289721297744e+103,
+        "log10_N_bar_0": 240.0053943025692,
+        "N_bar_0": 1.012498299694323e+240,
+        "Lambda_obs_m2": 1.0907647826760348e-52,
+        "Lambda_EP_m2": 1.5137118589190386e-52,
+        "Lambda_EP_over_Lambda_obs": 1.3877527794813507,
+        "lk_star_over_lp": 1193249169687.4514,
+        "lk_star_m": 9.668541340693597e-23,
+        "log10_dLambda_local_over_obs": 61.654830293768725,
+        "case": "UV cutoff z_max = 10^15 (EW/reheating)"
+      },
+      {
+        "H0_km_s_Mpc": 67.4,
+        "Omega_m0": 0.315,
+        "Omega_r0": 9.15e-05,
+        "Omega_L0": 0.6849085,
+        "z_max": 1e+28,
+        "V0_m4": 4.364247342609453e+103,
+        "log10_N_bar_0": 240.00539008540648,
+        "N_bar_0": 1.012488468002896e+240,
+        "Lambda_obs_m2": 1.0907647826760348e-52,
+        "Lambda_EP_m2": 1.5137192082925122e-52,
+        "Lambda_EP_over_Lambda_obs": 1.3877595172983304,
+        "lk_star_over_lp": 1193248590342.6887,
+        "lk_star_m": 9.66853664643616e-23,
+        "log10_dLambda_local_over_obs": 61.654831348059396,
+        "case": "UV cutoff z_max = 10^28 (Planck era)"
+      }
+    ],
+    "summary": {
+      "log10_N_bar_0_span": [
+        239.88687546865563,
+        240.01833063233173
+      ],
+      "lk_star_over_lp_span": [
+        1177077882046.4177,
+        1195027659410.5498
+      ],
+      "lk_star_max_rel_shift": 0.013552452130057692,
+      "log10_dLambda_local_over_obs_span": [
+        61.60524955447346,
+        61.66168270072022
+      ]
+    }
+  },
+  "loophole_bounds": {
+    "higher_moment_kernel_invariance": [
+      {
+        "extra_vanishing_moments_m": 0,
+        "lk_exponent": 5,
+        "log10_lk_star_over_lp_at_N0": 12.000269751594335,
+        "lockstep_identity_preserved": true
+      },
+      {
+        "extra_vanishing_moments_m": 1,
+        "lk_exponent": 9,
+        "log10_lk_star_over_lp_at_N0": 6.66681652866352,
+        "lockstep_identity_preserved": true
+      },
+      {
+        "extra_vanishing_moments_m": 2,
+        "lk_exponent": 13,
+        "log10_lk_star_over_lp_at_N0": 4.615488365997821,
+        "lockstep_identity_preserved": true
+      },
+      {
+        "extra_vanishing_moments_m": 3,
+        "lk_exponent": 17,
+        "log10_lk_star_over_lp_at_N0": 3.5294911034100984,
+        "lockstep_identity_preserved": true
+      }
+    ],
+    "note": "Any local/non-local action kernel modification that alters Delta S(N, l_k) preserves the Exact Lock-Step Identity (delta Lambda / Lambda_EP) / (Delta S / <S>) = c_R identically, because both numerator and denominator are linear in Delta S_EH. Therefore Theorem 3.1 cannot be evaded by higher-order smearing kernels alone."
+  }
+}

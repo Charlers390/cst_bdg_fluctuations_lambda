@@ -1,0 +1,69 @@
+l_Pl (unreduced) = 1.616255024e-35 m ; l_p (reduced) = 8.102701084e-35 m ; ratio = 5.013256549262 (sqrt(8pi)=5.013256549262)
+[PASS] Planck-length ratio sqrt(8pi) 
+H0_SI=2.184285e-18 1/s ; Omega_L0=0.6849085 ; Lambda_obs=1.090765e-52 1/m^2
+[PASS] Omega_r0 consistent with photons+3 nu (pred 9.1520e-05)
+[PASS] module l_Pl matches independent 
+[PASS] module l_p matches independent 
+[PASS] module Lambda_obs matches independent 
+evolution CSV: 161 rows, z in [0.0, 10000.0]
+JSON V0 = 4.364298153e+103 ; CSV V(z=0) = 4.364298150e+103
+V(z=0): quad=4.364306780e+103 (abserr~5.5e-16) ; CSV[z=0]=4.364298150e+103 rel_dev=1.977e-06
+V(z=10000): quad=4.083098517e+78 (abserr~4.5e-27) ; CSV[z=10000]=4.083141830e+78 rel_dev=1.061e-05
+V0 rel dev: JSON 1.977e-06 ; CSV 1.977e-06
+[PASS] V0 JSON vs independent quad < 1e-3 
+[PASS] V0 CSV vs independent quad < 1e-3 
+[PASS] V0 JSON == CSV (CSV 8-sig-digit rounding) 
+doc V0=4.362e103 vs JSON 4.3643e+103: rel 5.266e-04
+doc N0_Pl=6.392e242 vs JSON 6.3955e+242: rel 5.481e-04
+N0 reduced (quad) = 1.012502e+240 (log10 240.0054) ; JSON 1.012500e+240
+N0 unreduced (quad) = 6.395518e+242 (log10 242.8059) ; JSON 6.395505e+242
+[PASS] N0 reduced matches JSON < 1e-3 
+[PASS] N0 unreduced = reduced*(8pi)^2 
+Lambda_EP = V0^-1/2 = 1.513709e-52 ; Lambda_obs = 1.090765e-52 ; ratio EP/obs = 1.387750
+[PASS] C4 closed form 105*sqrt(2pi)/64 (C4=4.112437013)
+[PASS] lock-step ratio == c_R (independent algebra, 60 pts) (max dev 1.48e-16)
+[PASS] lk* formula (1+r=1.25) (formula 1.327049e+12 vs JSON 1.327049e+12)
+[PASS] lk* formula (1+r=0.1) (formula 1.030852e+12 vs JSON 1.030852e+12)
+[PASS] lk* formula (1+r=10.0) (formula 1.633790e+12 vs JSON 1.633790e+12)
+band low/mid/high = 1.0309e+12 / 1.3270e+12 / 1.6338e+12
+band deviations: low -22.32% , high +23.11% ; (10/0.1)^(1/10)=1.584893
+[PASS] band within +/-25% (doc claim) 
+[PASS] lk* in meters (1.075269e-22 m)
+[PASS] lk* x10 when N x1e20 
+[PASS] tuned DeltaS/<S> = 1/c_R 
+[PASS] tuned coarse = (lp/lk*)^2 
+[PASS] local deltaLambda/Lambda_EP value (formula 5.537300e+61, log10 61.7433)
+NOTE: JSON key says 'over_Lambda_obs' but value is deltaLambda/Lambda_EP; true /Lambda_obs = 7.6844e+61
+z=10: dlnV/dln(1+z)=-6.007131 -> w_BDG=-0.499406, w_EP=0.001188
+[PASS] w_BDG ~ -1/2 at z=10 
+[PASS] w_EP ~ 0 at z=10 
+z=50: dlnV/dln(1+z)=-6.048944 -> w_BDG=-0.495921, w_EP=0.008157
+[PASS] w_BDG ~ -1/2 at z=50 
+[PASS] w_EP ~ 0 at z=50 
+z=1000: dlnV/dln(1+z)=-6.621096 -> w_BDG=-0.448242, w_EP=0.103516
+  (z=1000: radiation correction expected, not a pure matter-era limit)
+[PASS] JSON w_BDG(z=10) ~ -0.5024 
+[PASS] JSON w_EP(z=10) ~ -0.0048 
+[PASS] summary JSON finite []
+[PASS] step3_lcdm_evolution.csv finite (161 rows) (nonfinite=0)
+[PASS] step3_nested_cones_correlation.csv finite (126 rows) (nonfinite=0)
+[PASS] step3_nested_cones_fits.csv finite (6 rows) (nonfinite=0)
+  evolution recompute max rel dev [E_z] = 6.912e-09
+  evolution recompute max rel dev [H_inv_m] = 9.197e-09
+  evolution recompute max rel dev [V_m4] = 2.665e-08
+  evolution recompute max rel dev [N_bar] = 2.705e-08
+  evolution recompute max rel dev [Omega_L_EP] = 4.546e-09
+  evolution recompute max rel dev [Omega_L_BDG] = 7.450e-09
+  evolution recompute max rel dev [w_eff_EP] = 1.514e-02
+  evolution recompute max rel dev [w_eff_BDG] = 1.255e-06
+  evolution recompute max rel dev [delta_Lambda_BDG_m2] = 6.575e-09
+  evolution recompute max rel dev [lk_over_l_tuned] = 3.726e-10
+  w_eff max ABS dev: EP 4.968e-07, BDG 4.995e-07 (CSV written %.6f; w_EP crosses zero)
+[PASS] evolution CSV reproduces module recompute (<=1e-6 rounding) 
+[PASS] w_eff columns reproduce (abs <= 2e-6, zero-crossing safe) 
+at z=1100 exactly: Omega_L_BDG(module)=4.3028e-05, (independent quad)=4.3028e-05, Omega_L_EP=1.4999
+Omega_L_BDG at z=2000: 1.6501e-05 ; z=3000: 8.4232e-06
+[PASS] Omega_L_BDG(z=1100) module vs quad agree 
+[FAIL] Omega_L_BDG < 1e-5 by z~1100 (doc claim) 
+
+RESULT: FAILURES: ['Omega_L_BDG < 1e-5 by z~1100 (doc claim)']

@@ -1,0 +1,53 @@
+==============================================================================
+STEP 1 VERIFICATION: BDG Action Fluctuation Kernels & MYZ Asymptotics
+==============================================================================
+[1] MYZ <-> BDG dictionary max diff: 2D = 0.00e+00, 4D = 1.78e-15
+    2D mean cancellation sums: bulk = 0.00e+00, 0th = 0.00e+00
+    4D mean cancellation sums: bulk = -2.83e-15, 0th = -1.78e-15
+[2] 4D Diamond G_4/V^(3/2): exact = 1.447202509117, quad = 1.447202509117 (rel_err = 0.00e+00)
+    4D Cone    G_4/V^(3/2): exact = 0.818661366357, quad = 0.818661366357 (rel_err = 2.71e-16)
+[3] Smeared same-pair kernels verified across eps in [0.05, 1.0]:
+    Max rel_err in b_2(eps)   (series & quad vs closed-form) = 8.92e-16
+    Max rel_err in Phi_4(eps) (series & quad vs closed-form) = 6.25e-16
+    Strong-smearing constants: C_2 = 0.750000000000, C_4 = 4.112437013066485
+[4] 2D J^1(N_bar=10^5, eps=0.5): quad = 379035.465067, asymp = 379027.189100 (rel_err = 2.18e-05)
+[5] Shift-operator identity abs_err: K_{1,0} = 1.71e-12, K_{1,1} = 5.11e-08
+    1+1D MYZ boost-log coefficients (exact vs independent numerical quadrature):
+      eps=1.00: b_J1= 24.00000, b_J3_sp=12.00000 (quad err=2.96e-16), b_J6_c= 2.00000 (quad err=6.22e-15), r_2D=0.08333
+      eps=0.75: b_J1=  3.31776, b_J3_sp= 2.76480 (quad err=8.03e-16), b_J6_c= 0.67500 (quad err=2.30e-15), r_2D=0.20345
+      eps=0.50: b_J1=  0.39506, b_J3_sp= 0.59259 (quad err=5.62e-16), b_J6_c= 0.16667 (quad err=6.23e-14), r_2D=0.42188
+      eps=0.25: b_J1=  0.02285, b_J3_sp= 0.07997 (quad err=3.47e-15), b_J6_c= 0.01786 (quad err=7.05e-14), r_2D=0.78158
+      eps=0.10: b_J1=  0.00097, b_J3_sp= 0.00921 (quad err=2.26e-15), b_J6_c= 0.00105 (quad err=2.34e-12), r_2D=1.08601
+[6] 3+1D Alexandrov sub-interval density p_4(xi) norm = 0.999999999999995, 20*int P_{diamond,4} = 1.000000000000006
+    Phi_{4, J3, nested}(1): exact = -9.453087204829, quad = -9.453087204830 (rel_err = 1.13e-14, ratio to Phi_4(1) = -0.0126984127)
+    4D causal-chain J^4 = (8/3)*eps*N_bar independent log-moment quadrature max rel_err = 1.97e-13
+    4D antipodal overlap (t0=1, r0=0.99, theta=pi): closed_form = 3.900810878207e-09, quad = 3.900810878207e-09 (rel_err = 3.18e-15)
+[7] 4D Non-Nested & J^6_c Cross-Strata Asymptotic Classification (Theorems 3.5 & 3.6):
+    Corrected d/dc K_{m1,m2}|_{c=0} max rel_err = 6.07e-09, tilde{I}_m(eps) max abs_err = 1.42e-14
+    Theorem 3.5 diagnostics: same-interval rel_err = 0.00e+00, bisector antipodal rel_err = 1.13e-07, sampled max K00 envelope ratio = 211.49, analytic C_00 = 11660/9 (1295.56), Phi^-(L) max_err = 6.66e-16
+    Theorem 3.6 sampled normalized remainder maximum (finite grid) = 41.71, analytic C_rem = 741941004629/29160000 (25443.79)
+    J^6_c Two-Inside C/D Decimal-certified interval (outward float64): [-0.0831497927407682, -0.0759889787054887]
+    J^6_c Two-Inside C/D: I_C = -0.079562200481 in [-0.091536, -0.067587] (reported interval estimate; not fully validated IEEE arithmetic), 2nd-order I_C^(2) = -0.012263127876
+    J^6_c Two-Inside A/B (Sobol QMC, seed=20261029): I_A/20 = 0.637606 +/- 0.008208
+    3-stratum past-cone recombination (Sigma_2D + Sigma_1A + Sigma_2A vs full cone): abs_err = 1.92e-13
+    Direct 10-strata Fubini verification: |(OneInside + ZeroInsideB) - (Fubini_RHS - TwoInside)| = 0.00e+00, J2_sum_direct = 13.339959
+
+Saved verification summary to: D:\cst_bdg_fluctuations_lambda\data\step1_verification_summary.json
+
+--- Theorem 3.7: Certified Boundary-Layer L^2 Control (4D) ---
+{'component_bounds_Bminus': {'Regime_I': 8.164965809277263, 'Regime_II_Case_A': 15.393968913878942, 'Regime_II_Case_B_T3_tmin': 13.083241531370831, 'Regime_II_Case_B_T3_tmax': 15.499210287561086, 'Regime_II_Case_B_T2': 94.82823423684381, 'Regime_II_Case_B_u_IBP_interior': 47.414117118421906, 'Regime_II_Case_B_u_B_boundary': 9.639989807754606, 'Regime_II_Case_B_delta_IBP_interior': 1.4838096570590562, 'Regime_II_Case_B_I_rim_delta2': 0.01151580185896397, 'Regime_II_Case_B_I_rim_S2_avg': 1.4838096570590562}, 'C_Bminus_uniform': 207.00286282108553, 'C_Psi_int_uniform': 414.00572564217106, 'L2_Lambda_prefactor_upper_bound': 171400.74086450058, 'l1_K2_norm': 1.1707189411956027, 'l1_K3_s2_norm': 0.6594709586929138, 'origin_asymptotic_limit': 1.6329931618554523, 'certified': True, 'asymptotic_small_o_condition': 'Lambda = eps * N_bar -> infinity', 'certification_method': '36-digit Decimal directed rounding (ROUND_FLOOR/ROUND_CEILING) with certified erfc brackets, analytic infinite tails, and outward float64 nextafter'}
+
+--- Theorem 3.8: Multi-Kernel Chaos Expansion & Certified Spacelike Lower Bound (4D) ---
+{'gpp_cubic_roots': [1.0323415857080964, 3.328660384974044, 7.638998029317847], 'max_gpp_root': 7.638998029317847, 'gpp_strictly_positive_ge_8': True, 'min_gpp_on_B_sub': 6.506986519423907e-16, 'analytic_inf_tau2_on_B_sub': 1.0, 'min_tau2_on_B_sub': 1.0, 'chaos_series_max_abs_diff': 3.730349362740526e-14, 'chaos_series_kernels_checked': 9, 'chaos_series_num_cases_checked': 36, 'c_SL_k2_certified_lower_bound': 2.9530730488485085e-14, 'c_SL_J6c_certified_lower_bound': 1.4765365244242542e-14, 'c_SL_k2_raw_Lambda': 2.9530730488485085e-14, 'c_SL_J6c_coeff': 1.4765365244242542e-14, 'certified_lower_bound': True, 'certification_method': "sign-quadrant monotone 5D subcell enclosure (16x10^2x4x64) + unimodal g'' endpoint minimum with outward float64 safety"}
+
+--- Theorem 3.9: Sampled Shared-Endpoint Diagnostics & Phi2_TL Convergence (4D) ---
+{'sampled_eps_tuple': (0.01, 0.05, 0.1, 0.3, 0.5, 1.0), 'per_eps_J2_J3_ratios': {'0.01': {'eps': 0.01, 'Phi4_exact': 4.277099002421779e-05, 'Phi4_J3_nested_conn': -5.360953619499627e-06, 'Phi4_J3_spacelike_conn': 6.944613265628223e-05, 'ratio_J3_over_J1': 1.498332841968266, 'ratio_J2_plus_J3_over_J1': 2.996665683936532, 'baseline_1_plus_r_J123_only': 3.996665683936532}, '0.05': {'eps': 0.05, 'Phi4_exact': 0.0028027528542506333, 'Phi4_J3_nested_conn': -0.00033275695792397134, 'Phi4_J3_spacelike_conn': 0.00425501181286053, 'ratio_J3_over_J1': 1.3994294391630349, 'ratio_J2_plus_J3_over_J1': 2.7988588783260697, 'baseline_1_plus_r_J123_only': 3.7988588783260697}, '0.1': {'eps': 0.1, 'Phi4_exact': 0.019421358391626495, 'Phi4_J3_nested_conn': -0.002144748544820508, 'Phi4_J3_spacelike_conn': 0.027045117117228328, 'ratio_J3_over_J1': 1.282112613870696, 'ratio_J2_plus_J3_over_J1': 2.564225227741392, 'baseline_1_plus_r_J123_only': 3.564225227741392}, '0.3': {'eps': 0.3, 'Phi4_exact': 0.7171078726546829, 'Phi4_J3_nested_conn': -0.056522608014396264, 'Phi4_J3_spacelike_conn': 0.6884363301302047, 'ratio_J3_over_J1': 0.8811975801862393, 'ratio_J2_plus_J3_over_J1': 1.7623951603724786, 'baseline_1_plus_r_J123_only': 2.7623951603724786}, '0.5': {'eps': 0.5, 'Phi4_exact': 6.681804018964725, 'Phi4_J3_nested_conn': -0.34984309655255613, 'Phi4_J3_spacelike_conn': 4.228216963229701, 'ratio_J3_over_J1': 0.5804381355198829, 'ratio_J2_plus_J3_over_J1': 1.1608762710397658, 'baseline_1_plus_r_J123_only': 2.1608762710397658}, '1.0': {'eps': 1.0, 'Phi4_exact': 744.4306173803167, 'Phi4_J3_nested_conn': -9.870858583934666, 'Phi4_J3_spacelike_conn': 127.67752872061126, 'ratio_J3_over_J1': 0.15825070515133208, 'ratio_J2_plus_J3_over_J1': 0.31650141030266415, 'baseline_1_plus_r_J123_only': 1.3165014103026642}}, 'min_J23_ratio_sampled_eps': 0.31650141030266415, 'J23_is_shared_endpoint_only': True, 'Phi2_TL_deterministic_diag': {'s=0.05': -0.1600371520373543, 's=0.1': -0.10666640773275088, 's=0.3': -0.01304308816202285, 's=1.0': 0.004449566132764792}, 'Phi2_TL_quad_convergence': {'s=0.05': {'n16': -0.15975992150677007, 'n20': -0.1600371520373543, 'rel_diff_16_vs_20': 0.001732288578339136}, 's=0.1': {'n16': -0.10672760198720406, 'n20': -0.10666640773275088, 'rel_diff_16_vs_20': 0.0005736975281524567}, 's=0.3': {'n16': -0.013035795834175273, 'n20': -0.01304308816202285, 'rel_diff_16_vs_20': 0.0005590951894973059}, 's=1.0': {'n16': 0.004449549534095405, 'n20': 0.004449566132764792, 'rel_diff_16_vs_20': 3.730401772132338e-06}}, 'Phi2_TL_is_certified': False}
+
+[10] Theorems 3.10-3.12 (Gaps 1-3 & J6c k>=2 Bessel Structure) Verification:
+    Thm 3.10: B_lin4=2704.2741, B_Endpt5_total=3.027106e+17 (log-free=True)
+    Thm 3.11: 11-slab Decimal cert atlas_leaves=461, atlas_max_rem=15.9378, min_tot_lo=1.467646, c23_min_cert=0.101812 > 0 across all eps in (0, 1]
+    Thm 3.12: H_cov(Lambda) < 0 on (0, oo) certified; f_bound(0.99)=25.736954; C1_LB(1.0)=7.543495e-04; LP k=2 Lambda_0=1000.0, c_TL_LP_cert=1.575365e-06
+    J6c k>=2: elementary_closed_form_found=False, formal_non_expressibility_proved=False, SymPy K_{1/4} max_rel_diff=1.43e-15
+Updated verification summary (Theorems 3.7-3.12) in: D:\cst_bdg_fluctuations_lambda\data\step1_verification_summary.json
+ALL STEP 1 VERIFICATION GATES PASSED (Exit code 0 confirmed).
+==============================================================================

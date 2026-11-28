@@ -1,0 +1,32 @@
+{
+  "theorems_L5_L6": {
+    "max_err_closed_vs_1d": 2.627434620609032e-45,
+    "SR1": "-sqrt(pi)/8",
+    "SR2": "0",
+    "SR3": "sqrt(pi)/4",
+    "Phi_bl_045_1": "0.79502342631731211939",
+    "Phi_bl_105_1": "1.110693299917434854"
+  },
+  "theorem_L7_Si_global": {
+    "y_star": "0.97185028258341341339",
+    "U_univ_ub": 1.3457059132956026,
+    "U_inf_over_w_global_ub": 0.8133128697951986,
+    "U_inf_argmax_pi0": 0.50875,
+    "left_tail_ub": 0.228857958187119,
+    "right_tail_ub": 0.7907531801599096,
+    "N_grid": 2100
+  },
+  "high_precision_constants": {
+    "kappa_max_Psi_c": "0.721098776832493008",
+    "max_Psi_c": "1.24197538997938341",
+    "max_r_bl": "0.80811232467091",
+    "max_r_bl_pi0": "0.499399518967",
+    "max_r_bl_rho": "1.70339665413",
+    "A_corner_L2": "0.159851820468472603",
+    "c_log": "0.959110922810835617",
+    "B_log_corner": "-1.2604040627557",
+    "c_0_matched": "24.7331775162"
+  },
+  "runtime_sec": 113.05,
+  "certified_Si_global": true
+}

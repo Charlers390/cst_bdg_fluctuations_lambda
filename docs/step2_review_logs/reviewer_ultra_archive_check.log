@@ -1,0 +1,11 @@
+hash_aggregate_match = True
+hash_raw_match       = True
+rows: agg = 8  raw = 90
+seed_mismatches = 0
+group_counts_ok = True  n_cells = 8
+max_relative_F2_identity_residual = 1.0356049351432896e-11
+aggregate_mismatches = 0 []
+max_relative_recalc_diff = 0.0
+selfcheck_dense_vs_sparse_max_diff = 7.450580596923828e-09
+selfcheck_mu28_vs_mu36_count_diff = 0
+ULTRA_ARCHIVE_INDEPENDENT_CHECK PASS

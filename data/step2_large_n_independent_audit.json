@@ -1,0 +1,47 @@
+{
+  "checks": {
+    "script_sha256": true,
+    "aggregate_sha256": true,
+    "raw_sha256": true,
+    "manifest_raw_count": true,
+    "aggregate_rows": true,
+    "group_grid": true,
+    "group_counts": true,
+    "seed_formula_and_indices": true,
+    "unique_seeds_within_cells": true,
+    "finite_archive": true,
+    "aggregate_matches_independent_recalculation": true,
+    "all_six_partition_identity": true,
+    "all_checks_pass": true
+  },
+  "counts": {
+    "aggregate_rows": 12,
+    "raw_rows": 570,
+    "cells": 12
+  },
+  "max_relative_recalculation_difference": {
+    "N_mean": 0.0,
+    "S_mean_mc": 0.0,
+    "var_F": 0.0,
+    "var_S": 0.0,
+    "std_S": 0.0,
+    "J1_mc": 0.0,
+    "J2_mc": 0.0,
+    "J3_mc": 0.0,
+    "J4_mc": 0.0,
+    "J6_c_mc": 0.0,
+    "r_ratio": 1.1102230246251565e-16,
+    "one_plus_r": 0.0,
+    "one_plus_r_S": 0.0,
+    "S_mean_se": 0.0,
+    "var_F_se": 0.0,
+    "var_S_se": 0.0,
+    "J1_se": 0.0,
+    "r_ratio_se": 0.0,
+    "one_plus_r_se": 0.0,
+    "J1_zscore": 0.0
+  },
+  "mismatches": [],
+  "mismatch_count": 0,
+  "audit_method": "CSV parsed independently; direct moment and ratio formulas implemented here; NumPy default_rng bootstrap independently replayed from archived bootstrap seeds; no project estimator module imported."
+}

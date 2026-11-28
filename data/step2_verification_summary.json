@@ -1,0 +1,315 @@
+{
+  "step": "Step 2: Multi-scale numerical verification",
+  "row_counts": {
+    "exact_mecke": 625,
+    "myz_decomposition": 115,
+    "myz_slope_fits": 15,
+    "large_n": 12,
+    "large_n_realizations": 570
+  },
+  "exact_mecke_at_nbar_1e8_eps1": {
+    "diamond_2d": {
+      "J1": 38594952315.14806,
+      "J1_asymp": 38594951381.24936,
+      "J1_ratio_to_asymp": 1.0000000241974318,
+      "p_eff": 0.5310921373169464,
+      "S_mean": 0.9999813437461853
+    },
+    "diamond_4d": {
+      "J1": 368069514727406.5,
+      "J1_asymp": 372215308690158.3,
+      "J1_ratio_to_asymp": 0.9888618391937155,
+      "p_eff": 0.7523806749176742,
+      "S_mean": 86739.10358679295
+    },
+    "cone_4d": {
+      "J1": 206722975258299.16,
+      "J1_asymp": 210556775069004.03,
+      "J1_ratio_to_asymp": 0.9817920852489859,
+      "p_eff": 0.753862530764593,
+      "S_mean": 82512.57854822278
+    }
+  },
+  "large_n_results": [
+    {
+      "geometry": "diamond_2d",
+      "n_bar": 1000.0,
+      "M": 120,
+      "J1_mc_over_exact": 1.0033216700969876,
+      "J1_zscore": 1.0057041106539064,
+      "one_plus_r": 0.9285505456571392,
+      "one_plus_r_se": 0.13471310099778513,
+      "std_S": 317.6393489831022,
+      "algorithm": "null_band_top3_exact",
+      "batch_id": "seed_batch_0_rebuilt"
+    },
+    {
+      "geometry": "diamond_2d",
+      "n_bar": 2500.0,
+      "M": 84,
+      "J1_mc_over_exact": 0.9976446078929739,
+      "J1_zscore": -0.8853795580290641,
+      "one_plus_r": 1.243025134905313,
+      "one_plus_r_se": 0.19079803654666344,
+      "std_S": 624.8122109161483,
+      "algorithm": "null_band_top3_exact",
+      "batch_id": "seed_batch_0_rebuilt"
+    },
+    {
+      "geometry": "diamond_2d",
+      "n_bar": 5000.0,
+      "M": 60,
+      "J1_mc_over_exact": 1.0007988885514625,
+      "J1_zscore": 0.4026816209034851,
+      "one_plus_r": 0.8738147325753078,
+      "one_plus_r_se": 0.1589111958804358,
+      "std_S": 795.416821227415,
+      "algorithm": "null_band_top3_exact",
+      "batch_id": "seed_batch_0_rebuilt"
+    },
+    {
+      "geometry": "diamond_2d",
+      "n_bar": 10000.0,
+      "M": 36,
+      "J1_mc_over_exact": 0.9992309300788476,
+      "J1_zscore": -0.3694830007484685,
+      "one_plus_r": 0.861732905324218,
+      "one_plus_r_se": 0.21808200698051897,
+      "std_S": 1191.1960172814975,
+      "algorithm": "null_band_top3_exact",
+      "batch_id": "seed_batch_0_rebuilt"
+    },
+    {
+      "geometry": "diamond_2d",
+      "n_bar": 25000.0,
+      "M": 24,
+      "J1_mc_over_exact": 1.0012163158649106,
+      "J1_zscore": 0.7377343108680563,
+      "one_plus_r": 1.1650028821545093,
+      "one_plus_r_se": 0.272168061516266,
+      "std_S": 2295.4255892687015,
+      "algorithm": "null_band_top3_exact",
+      "batch_id": "seed_batch_0_rebuilt"
+    },
+    {
+      "geometry": "diamond_2d",
+      "n_bar": 50000.0,
+      "M": 12,
+      "J1_mc_over_exact": 1.0004186781741817,
+      "J1_zscore": 0.3827098082444453,
+      "one_plus_r": 0.9857049258131015,
+      "one_plus_r_se": 0.2834200563752998,
+      "std_S": 3178.388884563239,
+      "algorithm": "null_band_top3_exact",
+      "batch_id": "seed_batch_0_rebuilt"
+    },
+    {
+      "geometry": "diamond_2d",
+      "n_bar": 100000.0,
+      "M": 12,
+      "J1_mc_over_exact": 0.9991105922284083,
+      "J1_zscore": -1.313276510086649,
+      "one_plus_r": 1.0899195712953127,
+      "one_plus_r_se": 0.47991888875842487,
+      "std_S": 4899.926501458667,
+      "algorithm": "null_band_top3_exact",
+      "batch_id": "seed_batch_0_rebuilt"
+    },
+    {
+      "geometry": "diamond_4d",
+      "n_bar": 1000.0,
+      "M": 96,
+      "J1_mc_over_exact": 0.9980100800720623,
+      "J1_zscore": -0.25585808538651067,
+      "one_plus_r": 1.7128997972602462,
+      "one_plus_r_se": 0.20599713308473652,
+      "std_S": 2731.685726574697,
+      "algorithm": "dense_sgemm_max_n3_exact_for_eps1",
+      "batch_id": "seed_batch_0_rebuilt"
+    },
+    {
+      "geometry": "diamond_4d",
+      "n_bar": 2000.0,
+      "M": 64,
+      "J1_mc_over_exact": 1.0009140054339374,
+      "J1_zscore": 0.1455498721367926,
+      "one_plus_r": 1.2809341400459833,
+      "one_plus_r_se": 0.24170820767211346,
+      "std_S": 4422.831717290508,
+      "algorithm": "dense_sgemm_max_n3_exact_for_eps1",
+      "batch_id": "seed_batch_0_rebuilt"
+    },
+    {
+      "geometry": "diamond_4d",
+      "n_bar": 4000.0,
+      "M": 36,
+      "J1_mc_over_exact": 1.0021360459682798,
+      "J1_zscore": 0.4411545693000249,
+      "one_plus_r": 0.8746313384269673,
+      "one_plus_r_se": 0.19378574866652698,
+      "std_S": 6701.802099585649,
+      "algorithm": "dense_sgemm_max_n3_exact_for_eps1",
+      "batch_id": "seed_batch_0_rebuilt"
+    },
+    {
+      "geometry": "diamond_4d",
+      "n_bar": 8000.0,
+      "M": 16,
+      "J1_mc_over_exact": 0.9941296894852433,
+      "J1_zscore": -1.3491831526347537,
+      "one_plus_r": 1.9359451610795935,
+      "one_plus_r_se": 0.70310724024178,
+      "std_S": 17902.965288527543,
+      "algorithm": "dense_sgemm_max_n3_exact_for_eps1",
+      "batch_id": "seed_batch_0_rebuilt"
+    },
+    {
+      "geometry": "diamond_4d",
+      "n_bar": 12800.0,
+      "M": 10,
+      "J1_mc_over_exact": 1.008502645846054,
+      "J1_zscore": 1.572727678905635,
+      "one_plus_r": 0.4093232585219056,
+      "one_plus_r_se": 0.19304184101791913,
+      "std_S": 12184.732469897024,
+      "algorithm": "dense_sgemm_max_n3_exact_for_eps1",
+      "batch_id": "seed_batch_0_rebuilt"
+    }
+  ],
+  "interpretation": "Finite-ensemble evidence only. 4D non-nested cross-term asymptotic bound remains open; sampled 1+r does not prove strict positivity for every epsilon and scale.",
+  "review_status": "NO_GO: core proof, complete error budget, source reproducibility, and preregistered MC gates remain open",
+  "flrw_status": {
+    "status": "UNCONVERGED_EXCLUDED_FROM_MAIN_RESULTS",
+    "diagnostics": "data/step2_flrw_quadrature_convergence.csv",
+    "certified": false
+  },
+  "exact_mecke_at_nbar_1e8_eps1_status": "Non-FLRW entries are numerical quadrature references, not rigorous error-certified values; FLRW excluded.",
+  "myz_exploratory_finite_sample_slope_fits": [
+    {
+      "geometry": "diamond_2d",
+      "eps": 1.0,
+      "one_plus_r_weighted_mean": 0.8956918475883063,
+      "one_plus_r_weighted_se": 0.0901939742954667,
+      "delta_one_plus_r": -0.07826669417446215,
+      "delta_se": 0.09566739754332007
+    },
+    {
+      "geometry": "diamond_2d",
+      "eps": 0.5,
+      "one_plus_r_weighted_mean": 1.1634274563712828,
+      "one_plus_r_weighted_se": 0.14060178043192018,
+      "delta_one_plus_r": 0.08301569390033055,
+      "delta_se": 0.11007213422073608
+    },
+    {
+      "geometry": "diamond_2d",
+      "eps": 0.2,
+      "one_plus_r_weighted_mean": 2.10846347454684,
+      "one_plus_r_weighted_se": 0.21508356460221206,
+      "delta_one_plus_r": -0.10622071648426808,
+      "delta_se": 0.0997124376729092
+    },
+    {
+      "geometry": "diamond_2d",
+      "eps": 0.1,
+      "one_plus_r_weighted_mean": 3.839263679883536,
+      "one_plus_r_weighted_se": 0.4167756730397425,
+      "delta_one_plus_r": -0.12603042268999684,
+      "delta_se": 0.1050123559024135
+    },
+    {
+      "geometry": "diamond_2d",
+      "eps": 0.05,
+      "one_plus_r_weighted_mean": 7.743428686169762,
+      "one_plus_r_weighted_se": 0.8395947141347454,
+      "delta_one_plus_r": -0.2080394405849114,
+      "delta_se": 0.10970862707513779
+    },
+    {
+      "geometry": "diamond_4d",
+      "eps": 1.0,
+      "one_plus_r_weighted_mean": 1.293094441522987,
+      "one_plus_r_weighted_se": 0.138767964317359,
+      "delta_one_plus_r": -0.16570535633351344,
+      "delta_se": 0.10329441612833436
+    },
+    {
+      "geometry": "diamond_4d",
+      "eps": 0.5,
+      "one_plus_r_weighted_mean": 2.0915967768892227,
+      "one_plus_r_weighted_se": 0.21598657798356904,
+      "delta_one_plus_r": -0.0038559505494094957,
+      "delta_se": 0.18489323106330252
+    },
+    {
+      "geometry": "diamond_4d",
+      "eps": 0.2,
+      "one_plus_r_weighted_mean": 3.319342012327101,
+      "one_plus_r_weighted_se": 0.32638138891288004,
+      "delta_one_plus_r": -0.011545909040428806,
+      "delta_se": 0.09094874981825839
+    },
+    {
+      "geometry": "diamond_4d",
+      "eps": 0.1,
+      "one_plus_r_weighted_mean": 4.688934471930306,
+      "one_plus_r_weighted_se": 0.4378062902837849,
+      "delta_one_plus_r": -0.2042906839812512,
+      "delta_se": 0.10016277133304285
+    },
+    {
+      "geometry": "diamond_4d",
+      "eps": 0.05,
+      "one_plus_r_weighted_mean": 7.903022160962795,
+      "one_plus_r_weighted_se": 0.7784748089666629,
+      "delta_one_plus_r": -0.41329249197898577,
+      "delta_se": 0.1002918890262966
+    },
+    {
+      "geometry": "cone_4d",
+      "eps": 1.0,
+      "one_plus_r_weighted_mean": 1.2413694367773833,
+      "one_plus_r_weighted_se": 0.13468755979691796,
+      "delta_one_plus_r": -0.011516778122246395,
+      "delta_se": 0.09805484615974848
+    },
+    {
+      "geometry": "cone_4d",
+      "eps": 0.5,
+      "one_plus_r_weighted_mean": 2.1534935779887534,
+      "one_plus_r_weighted_se": 0.24623993694438706,
+      "delta_one_plus_r": -0.0660459571554785,
+      "delta_se": 0.15437406548184718
+    },
+    {
+      "geometry": "cone_4d",
+      "eps": 0.2,
+      "one_plus_r_weighted_mean": 2.9151453026942518,
+      "one_plus_r_weighted_se": 0.36864972489403647,
+      "delta_one_plus_r": -0.29301631858972965,
+      "delta_se": 0.17191777007729384
+    },
+    {
+      "geometry": "cone_4d",
+      "eps": 0.1,
+      "one_plus_r_weighted_mean": 6.407452113430631,
+      "one_plus_r_weighted_se": 0.8479028513838625,
+      "delta_one_plus_r": -0.34673742340645536,
+      "delta_se": 0.10663406859695454
+    },
+    {
+      "geometry": "cone_4d",
+      "eps": 0.05,
+      "one_plus_r_weighted_mean": 8.048957581557172,
+      "one_plus_r_weighted_se": 1.1530360013883796,
+      "delta_one_plus_r": -0.45736049330595857,
+      "delta_se": 0.16427643019786192
+    }
+  ],
+  "source_reproducibility_status": "Current large-N script, M schedule, algorithm path, seed scheme, 570 per-realization rows, and SHA-256 manifest are aligned. Legacy aggregate retained separately. Three batches and >=100/point remain unmet.",
+  "strict_positivity_status": "PROVED for Poisson sprinklings at every finite lambda>0 and eps in (0,1] on finite positive-volume regions with positive causal-comparability probability; see docs/strict_positivity_poisson_theorem.md. Uniform asymptotic lower bound remains OPEN.",
+  "four_d_non_nested_asymptotic_status": "OPEN: proposed O(epsilon^(5/2) Nbar^(3/2)) term is unproved.",
+  "diamond_j1_asymptotics_status": "Analytic finite-sum expansion proved for Minkowski diamonds: 2D leading and lambda coefficient with O(log lambda) algebraic remainder; 4D leading, lambda log lambda correction, lambda term, and O(sqrt(lambda) log lambda) algebraic remainder. Fixed epsilon only; not cone/FLRW and does not certify quadrature discretization.",
+  "mecke_tmax_tail_status": "Analytic outer-cutoff tail bounds for F_mean and J1 on the full 1D Minkowski Mecke grid; 435 rows in data/step2_mecke_tail_bounds.csv. Gauss-Legendre and nested P errors remain uncertified.",
+  "large_n_data_status": "Rebuilt from one deterministic exploratory batch; aggregate/raw rows/hash verified; still underpowered and not preregistered."
+}

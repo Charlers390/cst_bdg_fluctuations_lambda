@@ -1,0 +1,51 @@
+{
+  "master_seed": 20261126,
+  "timestamp_utc": "2026-11-26T03:49:58Z",
+  "schedule_2d": [
+    [
+      100000,
+      16
+    ],
+    [
+      250000,
+      12
+    ],
+    [
+      500000,
+      10
+    ],
+    [
+      1000000,
+      8
+    ]
+  ],
+  "schedule_4d": [
+    [
+      12800,
+      16
+    ],
+    [
+      25000,
+      12
+    ],
+    [
+      50000,
+      10
+    ],
+    [
+      100000,
+      6
+    ]
+  ],
+  "mu_cut_4d": 28.0,
+  "check_4d_n2000_dense_vs_sparse_max_diff": 7.450580596923828e-09,
+  "check_4d_n20000_mu28_vs_mu36_count_diff": 0,
+  "python": "3.9.7 (tags/v3.9.7:1016ef3, Aug 30 2021, 20:19:38) [MSC v.1929 64 bit (AMD64)]",
+  "numpy": "1.26.4",
+  "scipy": "1.13.1",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "cpu_count": 16,
+  "aggregate_sha256": "0d4004d8a0322c8a526566f3f823512f787bdcf0649bad59233de8286cfcc35f",
+  "raw_sha256": "abbf4b6c79460921820579cd4c9a320164199fa56a8400afa6e497cd10ad02be",
+  "elapsed_s": 345.6174952983856
+}
